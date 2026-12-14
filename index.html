@@ -1,0 +1,172 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pembuat Invoice PDA Port</title>
+<meta name="claude:search" content="Aplikasi pembuat invoice keagenan kapal (PDA port). Isi data kapal dan biaya, lalu PPN, total, dan terbilang dihitung otomatis. Invoice generator.">
+<style>
+:root{--bg:#eef1f4;--card:#fff;--fg:#15212b;--line:#c9d1d9;--ac:#0b5c8a;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#10161c;--card:#1a232c;--fg:#e6edf3;--line:#38444f;--ac:#5bb4e5;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#10161c;--card:#1a232c;--fg:#e6edf3;--line:#38444f;--ac:#5bb4e5;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px Arial,sans-serif}
+main{max-width:860px;margin:auto;padding:12px}section{background:var(--card);border-radius:8px;padding:12px;margin-bottom:12px}
+input,textarea,select,button{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:5px;padding:6px;max-width:100%}
+button{cursor:pointer;color:var(--ac)}label{display:block;font-size:12px}label>*{width:100%}
+.g{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.r{display:grid;gap:4px;grid-template-columns:52px 1fr 120px 78px 32px 32px;margin:4px 0}.r .h{grid-column:2/5;font-weight:bold}
+.r input,.r select{min-width:0}
+@media(max-width:560px){.r{grid-template-columns:44px 1fr 80px 32px 32px}.r .d{grid-column:2/6}.r .a{grid-column:2}.r .h{grid-column:2/5}}
+.w{overflow-x:auto}#pv{background:#fff;color:#000;padding:8px;width:max-content}#pv td{padding:0 3px;white-space:nowrap;vertical-align:middle;overflow:visible}
+@page{size:A4 portrait;margin:8mm}
+@media print{body{background:#fff}main{max-width:none;padding:0;margin:0}.no{display:none}section{padding:0;background:#fff;margin:0}#pv{padding:0}.w{overflow:visible}}
+details{margin-top:8px}summary{cursor:pointer;color:var(--ac)}.bar{margin-bottom:10px}#sum{margin:0 0 8px;font-weight:bold}.pvs{display:none}.pvs.show{display:block}
+@media print{.pvs{display:block}}
+</style>
+<main><section class="no"><select id="list"></select> <button id="save">Simpan</button> <button id="new">Invoice baru</button> <button id="xl">Unduh Excel</button> <button id="pvb">Lihat invoice</button> <button id="pr">Cetak</button> <span id="msg"></span> <small>Isian tersimpan otomatis di browser ini.</small></section>
+<section class="no"><div class="g" id="head"></div><details><summary>Data lainnya (perusahaan, bank, tanda tangan, dll.)</summary><div class="g" id="more"></div></details></section>
+<section class="no"><div class="bar"><button id="add">+ Biaya</button> <button id="addh">+ Judul</button> <button id="t0"></button> <button id="zero">Nolkan semua</button></div><div id="sum"></div><div id="items"></div></section>
+<section class="w pvs" id="pvw"><div id="pv"></div></section></main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
+<script>
+const DEF={"judul": "INVOICE FINAL PDA PORT", "kepada": "PT. MARITIM BARITO PERKASA\nJL.TEMBUS PELABUHAN MARTAPURA BARU\nNO.25 RT.17 MANTUIL,BANJARMASIN,INDONESIA\nTelp : (+62) 511 441 5124", "kota": "Palembang", "tgl": "16 October 2026", "no": "231/FPP/TIMPLB-MBP/XI/26", "attn": "IBU HERNA NIRMALA", "cc": "Finance & Account Departement", "eta": "01 - 31 October 2026", "call": "01", "re": "Final Port D/A of \"TB MBP 2201 / BG MBP 9001\"  - Palembang \nPeriode 25 s/d  October 2026 (Muat Batubara 9,606.378 MT di Jetty PT FMS Gandus TO SHANDONG FUZHI)", "pt": "PT. TRIELANG INDO MARITIM", "ttd": "INDRA / ANGGA", "bank": "BANK MANDIRI\nKCP PALEMBANG BANGAU 30114\nA/C. NO. 113-00-4564-5664 (RP)\nIN FAVOUR OF PT. TRIELANG INDO MARITIM", "det": "TB MBP 2201 / BG MBP 9001 - PALEMBANG (25 s/d October 2026)", "rows": [{"h": 1, "k": "1", "d": "BIAYA PORT & SYAHBANDAR"}, {"h": 1, "k": "A.", "d": "Biaya STS Pandu dan Tunda Laut PT.Marina Nusantara Servis :"}, {"k": "3.2", "d": "Jasa Pandu (IN & OUT)", "a": 1321814, "p": 1}, {"k": "3.2", "d": "Jasa Tunda (IN & OUT)", "a": 3872460, "p": 1}, {"h": 1, "k": "A.", "d": "Biaya STS Pandu dan Tunda Laut PT.Jasa Armada Indo Tbk :"}, {"k": "3.2", "d": "Jasa Pandu (IN & OUT)", "a": 0, "p": 1}, {"k": "3.2", "d": "Jasa Tunda (IN & OUT)", "a": 0, "p": 1}, {"h": 1, "k": "B.", "d": "Biaya PT Krakatau Bandar Samudra :"}, {"k": "3.2", "d": "Jasa Pandu (IN & OUT)", "a": 0, "p": 1}, {"k": "3.2", "d": "Jasa Tunda (IN & OUT)", "a": 0, "p": 1}, {"k": "3.2", "d": "Jasa OverTowing (IN & OUT)", "a": 0, "p": 1}, {"h": 1, "k": "B.", "d": "Biaya PT. Pelindo  :"}, {"k": "3.2", "d": "Jasa Pandu Pelindo (IN & OUT)", "a": 6212487, "p": 1}, {"k": "3.2", "d": "Jasa Tunda Pelindo (IN & OUT)", "a": 24600000, "p": 1}, {"k": "3.2", "d": "Jasa OverTowing Pelindo (IN & OUT)", "a": 0, "p": 1}, {"k": "3.2", "d": "Jasa Fuel Surcharge", "a": 6300000, "p": 1}, {"k": "3.2", "d": "Materai Nota Pelindo & Fuel Surcharge", "a": 20000, "p": 0}, {"h": 1, "k": "C.", "d": "Biaya PT. Penajam International Terminal :"}, {"k": "3.2", "d": "Jasa Pandu (OUT)", "a": 0, "p": 1}, {"k": "3.2", "d": "Jasa Tunda (OUT)", "a": 0, "p": 1}, {"k": "3.2", "d": "Jasa OverTowing (IN & OUT)", "a": 0, "p": 1}, {"h": 1, "k": "C.", "d": "Nota Tagihan Syahbandar :"}, {"k": "3.2", "d": "Tambat (25 October 2026)", "a": 171280, "p": 0}, {"k": "3.2", "d": "PNBP Barang Berbahaya", "a": 242500, "p": 0}, {"k": "3.2", "d": "VTS Navigasi (TB dan TK)", "a": 900000, "p": 0}, {"h": 1, "k": "2", "d": "BIAYA LAINNYA DILUAR BIAYA LUMPSUM AGENCY FEE"}, {"k": "2.1", "d": "Biaya Izin Muat Barang Berbahaya", "a": 350000, "p": 1}, {"k": "2.2", "d": "Biaya Izin Sandar Loading di Jetty FMS Gandus", "a": 1300000, "p": 1}, {"k": "4.2", "d": "Biaya Izin Olah Gerak Pengolongan Naik (Zona B - Gandus)", "a": 300000, "p": 1}, {"k": "2.4", "d": "Biaya Izin Olah Gerak Pengolongan Turun (Gandus - Zona F)", "a": 300000, "p": 1}, {"k": "2.5", "d": "Biaya Izin Olah Gerak Sandar (Gandus - Jetty FMS)", "a": 300000, "p": 1}, {"k": "2.6", "d": "Biaya Izin Olah Gerak Lepas Sandar (Jetty FMS - Gandus)", "a": 300000, "p": 1}, {"k": "4.10", "d": "Biaya Izin Olah Gerak Keluar (Zona F - Zona 1)", "a": 300000, "p": 1}, {"k": "2.7", "d": "Biaya Izin Olah Gerak Sandar Bongkar di MV (Zona 1 - Zona STS)", "a": 300000, "p": 1}, {"k": "2.8", "d": "Biaya Izin Olah Gerak Lepas Sandar Bongkar di MV (Zona STS - Zona 1)", "a": 300000, "p": 1}, {"k": "2.7", "d": "Biaya Izin Olah Gerak Sandar Bongkar di MV KIRAN AFRICA (Zona 1 - Zona STS)", "a": 0, "p": 1}, {"k": "2.8", "d": "Biaya Izin Olah Gerak Lepas Sandar Bongkar di MV KIRAN AFRICA (Zona STS - Zona 1)", "a": 0, "p": 1}, {"k": "4.12", "d": "Biaya Izin Olah Gerak Masuk (Zona 1 - Zona B)", "a": 300000, "p": 1}, {"k": "2.10", "d": "Biaya Pandu Alam OB Banyuasin - P.Salahnama (PP)", "a": 1700000, "p": 1}, {"k": "2.11", "d": "Biaya Pandu Alam Gandus - Jetty SDJ Lematang(PP)", "a": 0, "p": 1}, {"k": "2.12", "d": "Biaya Ikat Tambat di Salahnama Sebelum dan Sesudah Pengolongan Jembatan Ampera", "a": 0, "p": 1}, {"k": "2.13", "d": "Biaya Sewa Lahan Tambat di Salahnama (Max 14 hari/Kegiatan)", "a": 0, "p": 1}, {"k": "2.14", "d": "Biaya Ikat Tambat di Gandus Sebelum dan Sesudah Sandar", "a": 0, "p": 1}, {"k": "2.15", "d": "Biaya Sewa Lahan Tambat di Gandus (Max 14 hari/Kegiatan)", "a": 0, "p": 1}, {"k": "2.16", "d": "Biaya Ikat Tambat di Lematang Sebelum dan Sesudah Sandar", "a": 0, "p": 1}, {"k": "2.17", "d": "Biaya Sewa Lahan Tambat di Lematang (Max 14 hari/Kegiatan)", "a": 0, "p": 1}, {"k": "2.18", "d": "Biaya Penjagaan Apabila Ikat/Tambat/Labuh (1 hari/Perhari @Rp.200.000)", "a": 200000, "p": 1}, {"k": "2.19", "d": "Biaya Mooring/Unmooring di Jetty FMS", "a": 1500000, "p": 1}, {"k": "2.20", "d": "Biaya Pengawalan Jaring Nelayan di Lematang", "a": 0, "p": 1}, {"k": "2.21", "d": "Biaya Pengamanan dari Lematang ke OB Banyuasin (PP)", "a": 4000000, "p": 1}, {"k": "2.47", "d": "Biaya Izin Olah Gerak utk Supply Fresh Water Di Gandus", "a": 0, "p": 1}, {"k": "2.48", "d": "Biaya Sewa Lahan Sandar Jetty Dratama Untuk Supply Fresh Water", "a": 0, "p": 1}, {"k": "2.47", "d": "Biaya Izin Olah Gerak utk Supply Fresh Water Di Gandus", "a": 0, "p": 1}, {"k": "2.48", "d": "Biaya Sewa Lahan Sandar Jetty Dratama Untuk Supply Fresh Water", "a": 0, "p": 1}, {"k": "2.50", "d": "Biaya Additional Trimming By Manual, Muatan cargo dari 8.000 s/d 9.600 MT", "a": 2400000, "p": 1}, {"k": "3.2", "d": "Biaya Pengurusan Extend PUP Certificate K.P.R (TugBoat) excl PNBP", "a": 0, "p": 0}, {"k": "2.30", "d": "Biaya Pengurusan Extend Certificate Konstruksi (TugBoat) excl PNBP", "a": 0, "p": 1}, {"k": "2.31", "d": "Biaya Pengurusan Extend Certificate Perlengkapan (TugBoat) excl PNBP", "a": 0, "p": 1}, {"k": "2.32", "d": "Biaya Pengurusan Extend Certificate Radio (TugBoat) excl PNBP", "a": 0, "p": 1}, {"k": "3.2", "d": "Biaya Pengurusan Extend PUP Certificate IMDG (Tongkang) excl PNBP", "a": 0, "p": 0}, {"k": "4.27", "d": "Biaya Pengurusan Extend Certificate IMDG Perpanjangan 1 Tahun", "a": 0, "p": 1}, {"k": "2.38", "d": "Biaya Pengurusan Extend Certificate Kontruksi (Tongkang)Tongkang excl PNBP", "a": 0, "p": 1}, {"k": "3.2", "d": "Biaya Pengurusan Endorse PUP Surat Laut (ANNUAL), (TB) excl PNBP", "a": 0, "p": 0}, {"k": "2.40", "d": "Biaya Pengurusan Endorse Surat Laut (ANNUAL), (TB) excl PNBP", "a": 0, "p": 1}, {"k": "3.2", "d": "Biaya Pengurusan Extend PUP Certificate SNPP (Sertifikat Nasional Pencemaran Polusi)Tugboat", "a": 0, "p": 0}, {"k": "2.33", "d": "Biaya Pengurusan Extend Certificate SNPP (Sertifikat Nasional Pencemaran Polusi)Tugboat excl PNBP", "a": 0, "p": 1}, {"k": "3.2", "d": "Biaya PUP PNBP EXIBITUM LOGBOOK DECK & MESIN (AGUSTUS & SEPTEMBER)", "a": 0, "p": 0}, {"k": "4.24", "d": "Biaya Pengesahan EXIBITUM Logbook Deck (AGUSTUS)", "a": 0, "p": 1}, {"k": "4.24", "d": "Biaya Pengesahan EXIBITUM Logbook Deck (SEPTEMBER)", "a": 0, "p": 1}, {"k": "4.24", "d": "Biaya Pengesahan EXIBITUM Logbook Mesin (AGUSTUS)", "a": 0, "p": 1}, {"k": "4.24", "d": "Biaya Pengesahan EXIBITUM Logbook Mesin (SEPTEMBER)", "a": 0, "p": 1}, {"h": 1, "k": "3", "d": "BIAYA AGENCY FEE + OPERATIONAL CLEARANCE IN/OUT"}, {"k": "1.13", "d": "Biaya Lumpsum Keagenan", "a": 14000000, "p": 1}]};
+const F={judul:'Judul',no:'No. Invoice',kota:'Kota',tgl:'Tanggal',kepada:'Kepada (Messrs)',attn:'Attn.',cc:'Cc.',eta:'Periode ETA',call:'Call Ke',re:'Re. (kapal, muatan, periode)',det:'Details pembayaran',bank:'Rekening bank',pt:'Perusahaan',ttd:'Penanda tangan'};
+const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';'),rp=n=>Math.round(n).toLocaleString('id-ID'),copy=o=>JSON.parse(JSON.stringify(o));
+let db={},d=copy(DEF),hide0=true,orig='';
+try{db=JSON.parse(localStorage.getItem('inv'))||{};const l=localStorage.getItem('last');if(db[l]){d=copy(db[l]);orig=l}const c=localStorage.getItem('cur');if(c){const o=JSON.parse(c);if(o&&o.rows){d=o;orig=localStorage.getItem('orig')||''}}}catch(e){}
+function bil(n){const s=['','satu','dua','tiga','empat','lima','enam','tujuh','delapan','sembilan','sepuluh','sebelas'];
+if(n<12)return s[n];if(n<20)return bil(n-10)+' belas';if(n<100)return bil(Math.floor(n/10))+' puluh '+bil(n%10);
+if(n<200)return 'seratus '+bil(n-100);if(n<1000)return bil(Math.floor(n/100))+' ratus '+bil(n%100);if(n<2000)return 'seribu '+bil(n-1000);
+for(const [v,w] of [[1e12,'triliun'],[1e9,'miliar'],[1e6,'juta'],[1e3,'ribu']])if(n>=v)return bil(Math.floor(n/v))+' '+w+' '+bil(n%v)}
+const F1=['no','tgl','eta','call','re'];
+function fld(k){const m=['kepada','re','bank','det'].includes(k);return `<label>${F[k]}${m?`<textarea rows="${k==='re'?3:4}" data-f="${k}">${E(d[k])}</textarea>`:`<input data-f="${k}" value="${E(d[k])}">`}</label>`}
+function form(){$('head').innerHTML=F1.map(fld).join('');$('more').innerHTML=Object.keys(F).filter(k=>!F1.includes(k)).map(fld).join('');
+const vis=[];{let pend=[];d.rows.forEach((x,i)=>{if(x.h){if(/^\d/.test(x.k))pend=[];else pend=pend.filter(j=>/^\d/.test(d.rows[j].k));pend.push(i);vis[i]=!hide0;return}if(!hide0||(+x.a&&!x.hid)){vis[i]=1;pend.forEach(j=>vis[j]=1);pend=[]}})}
+$('t0').textContent=hide0?'Tampilkan semua':'Sembunyikan baris 0';
+$('items').innerHTML=d.rows.map((x,i)=>!vis[i]?'':`<div class="r"${x.hid?' style="opacity:.5"':''}><input data-i="${i}" data-k="k" value="${E(x.k)}" aria-label="Kode">`+(x.h?`<input class="h" data-i="${i}" data-k="d" value="${E(x.d)}">`:`<input class="d" data-i="${i}" data-k="d" value="${E(x.d)}" aria-label="Uraian"><input class="a" type="number" data-i="${i}" data-k="a" value="${x.a}" aria-label="Nilai"><select data-i="${i}" data-k="p"><option value="1">PPN</option><option value="0"${x.p?'':' selected'}>Non PPN</option></select>`)+(x.h?'':`<button data-hid="${i}" title="Sembunyikan dari form (tetap dihitung)" aria-label="Sembunyikan">${x.hid?'↺':'–'}</button>`)+`<button data-del="${i}" aria-label="Hapus">✕</button></div>`).join('')}
+function opts(){$('list').innerHTML='<option value="">— pilih —</option>'+Object.keys(db).map(k=>`<option${k===d.no?' selected':''}>${E(k)}</option>`).join('')}
+let CUR=null;
+function fit(){const p=$('pv');if(!CUR)return;const w=$('pvw').clientWidth;p.style.zoom=w?Math.min(1,(w-16)/CUR.PW):1}
+function view(){try{localStorage.setItem('cur',JSON.stringify(d));localStorage.setItem('orig',orig)}catch(e){}
+let a=0,n=0;d.rows.forEach(x=>{if(!x.h&&+x.a){x.p?a+=+x.a:n+=+x.a}});const g=n+a+a*11/12*.12;
+$('sum').textContent='Grand total (sudah termasuk PPN 12%): Rp '+rp(g);
+CUR=layout(d,bil);$('pv').innerHTML=CUR?htmlInv(CUR):'<p>Belum ada biaya bernilai di atas 0.</p>';fit()}
+function all(){form();opts();view()}
+const dup=()=>{const no=String(d.no||'').trim();$('msg').textContent=db[no]&&no!==orig?'⚠ Invoice sudah ada':''};
+document.addEventListener('input',e=>{const t=e.target,s=t.dataset;if(s.f){d[s.f]=t.value;if(s.f==='no')dup()}else if(s.i)d.rows[s.i][s.k]=s.k==='a'||s.k==='p'?+t.value:t.value;else return;view()});
+$('items').onclick=e=>{const t=e.target.dataset;if(t.hid!=null){const x=d.rows[t.hid];x.hid=x.hid?0:1;form();view()}else if(t.del!=null){d.rows.splice(t.del,1);form();view()}};
+$('pr').onclick=()=>window.print();
+$('t0').onclick=()=>{hide0=!hide0;form()};
+$('add').onclick=()=>{hide0=false;d.rows.push({k:'',d:'',a:0,p:1});form()};
+$('addh').onclick=()=>{hide0=false;d.rows.push({h:1,k:'',d:''});form()};
+$('zero').onclick=()=>{d.rows.forEach(x=>{if(!x.h)x.a=0});all()};
+$('save').onclick=()=>{const no=String(d.no||'').trim();
+if(!no){$('msg').textContent='⚠ Isi nomor invoice dulu';return}
+if(db[no]&&no!==orig){$('msg').textContent='⚠ Invoice sudah ada: '+no+'. Ganti nomor invoice.';return}
+d.no=no;db[no]=copy(d);try{localStorage.setItem('inv',JSON.stringify(db));localStorage.setItem('last',no);orig=no;$('msg').textContent='Tersimpan'}catch(e){$('msg').textContent='Gagal menyimpan di browser ini'}opts();form();view()};
+$('new').onclick=()=>{d=copy(d);d.no='';orig='';d.tgl=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});all();$('msg').textContent='Isi nomor invoice baru, lalu Simpan'};
+$('list').onchange=e=>{if(db[e.target.value]){d=copy(db[e.target.value]);orig=e.target.value;all();$('msg').textContent=''}};
+$('pvb').onclick=()=>{const x=$('pvw').classList;x.toggle('show');$('pvb').textContent=x.contains('show')?'Tutup invoice':'Lihat invoice';fit()};
+if(window.addEventListener){addEventListener('resize',fit);addEventListener('beforeprint',()=>{if(!CUR)return;let h=0;for(let r=1;r<=CUR.last;r++)h+=(CUR.H[r]||15)*4/3;$('pv').style.zoom=Math.min(1,733/CUR.PW,1050/h)});addEventListener('afterprint',fit)}
+
+/*XL-START*/
+const XW=[5.86,5.57,5,5,5,114.86,6.71,15.71,5.71,21.86];
+function layout(d,bil){
+const Hh={},C={},K={},M=[];
+const ACC='_(* #,##0_);_(* \\(#,##0\\);_(* "-"??_);_(@_)',ACP='_ * #,##0_ ;_ * \\-#,##0_ ;_ * "-"_ ;_ @_ ';
+const bd=(r,c,s)=>{const k=r+','+c;K[k]=(K[k]||'')+s},mg=(r,c,c2)=>M.push([r,c,r,c2]);
+const H=(r,h)=>{Hh[r]=h};
+const st=(r,c,o)=>{const k=r+','+c;C[k]=Object.assign({},C[k]||{},o)};
+const fr=r=>{bd(r,1,'LR');bd(r,3,'L');bd(r,7,'L');bd(r,8,'R');bd(r,10,'R')};
+const fm=(f,v)=>({formula:f,result:v});
+let a=0,n=0;d.rows.forEach(x=>{if(!x.h&&+x.a){x.p?a+=+x.a:n+=+x.a}});
+const dpp=a*11/12,ppn=dpp*.12,tp=a+ppn,g=n+tp;
+H(1,24);H(2,27);H(3,3);
+st(2,6,{v:d.judul,fn:'Arial',sz:18,b:1,h:'center'});bd(2,6,'tD');
+const kep=String(d.kepada).split('\n'),re=String(d.re).split('\n');
+let L=4;st(L,1,{v:'Messrs,'});
+kep.forEach((t,i)=>{L++;st(L,1,{v:t,b:i==0,sz:i==0?18:16})});
+L++;st(L,1,{v:'Attn.'});st(L,3,{v:': '+d.attn});
+L++;st(L,1,{v:'Cc.'});st(L,3,{v:': '+d.cc});
+re.forEach((t,i)=>{L++;if(i==0)st(L,1,{v:'Re.'});st(L,3,{v:': '+t})});
+st(4,7,{v:d.kota+', '});st(5,7,{v:'Date'});st(5,8,{v:': '+d.tgl});st(6,7,{v:'No. Invoice : '});st(7,8,{v:d.no});st(9,7,{v:'Periode ETA : '+d.eta});st(10,7,{v:'Call Ke : '+d.call});
+const E=Math.max(L,10);for(let i=4;i<=E;i++)H(i,21);H(5,24);
+let r=E+1;H(r,6.75);
+r++;H(r,21.75);st(r,1,{v:'NO',b:1,h:'center'});st(r,2,{v:'NK',b:1,h:'center'});st(r,7,{v:'AMOUNT',b:1,h:'center'});
+bd(r,1,'LRTB');bd(r,2,'LTB');[3,4,5].forEach(c=>bd(r,c,'TB'));bd(r,6,'RTB');bd(r,7,'LTB');bd(r,8,'TB');bd(r,9,'TB');bd(r,10,'RTB');mg(r,3,6);mg(r,7,10);
+r++;H(r,6.75);bd(r,1,'LTB');for(let c=2;c<=9;c++)bd(r,c,'TB');bd(r,10,'RTB');
+r++;H(r,21.75);st(r,7,{v:'NON PPN',b:1,h:'center'});st(r,9,{v:'PPN',b:1,h:'center'});
+bd(r,1,'LRT');bd(r,2,'LT');bd(r,3,'LT');bd(r,4,'T');bd(r,5,'T');bd(r,6,'RT');bd(r,7,'LTB');bd(r,8,'RTB');bd(r,9,'LTB');bd(r,10,'RTB');mg(r,7,8);mg(r,9,10);
+r++;H(r,7.5);fr(r);
+const b0=r+1;let pend=[],prev=false;
+const head=h=>{r++;H(r,21.75);fr(r);if(/^\d/.test(h.k)){st(r,1,{v:isNaN(+h.k)?h.k:+h.k,b:1,h:'center'});st(r,3,{v:h.d,b:1,h:'left'})}else{st(r,3,{v:h.k,b:1,h:'center'});st(r,4,{v:h.d,b:1,h:'left'})}};
+const item=x=>{r++;H(r,21);fr(r);st(r,2,{v:x.k,b:1,sz:14,h:'center'});st(r,4,{v:x.d,h:'left'});if(x.p){st(r,9,{v:'IDR',b:1,h:'left'});st(r,10,{v:+x.a,nf:ACP})}else{st(r,7,{v:'IDR',b:1,h:'left'});st(r,8,{v:+x.a,nf:ACC})}};
+for(const x of d.rows){if(x.h){if(/^\d/.test(x.k))pend=[];else pend=pend.filter(h=>/^\d/.test(h.k));pend.push(x);continue}
+if(!+x.a)continue;
+pend.forEach((h,i)=>{if(i==0&&prev){r++;H(r,13.5);fr(r)}head(h)});
+item(x);prev=true;pend=[]}
+const b1=r;if(b1<b0)return null;
+const rT=++r,rD=++r,rP=++r,rT2=++r,rG=++r;
+H(rT,21);fr(rT);st(rT,5,{v:'TOTAL ',b:1});st(rT,9,{v:'IDR',b:1,h:'left'});st(rT,10,{v:fm(`SUM(J${b0}:J${b1})`,a),nf:ACC});
+H(rD,21);fr(rD);st(rD,5,{v:'DASAR PENGENAAN PAJAK'});st(rD,9,{v:'IDR',b:1,h:'left'});st(rD,10,{v:fm(`J${rT}*11/12`,dpp),nf:ACC});
+H(rP,21.75);fr(rP);st(rP,5,{v:'PPN'});st(rP,9,{v:'IDR',b:1,h:'center'});st(rP,10,{v:fm(`J${rD}*0.12`,ppn),nf:ACC});bd(rP,7,'B');bd(rP,8,'B');bd(rP,9,'B');bd(rP,10,'B');
+H(rT2,28.5);fr(rT2);st(rT2,5,{v:'TOTAL ',b:1});st(rT2,7,{v:'IDR',b:1,h:'center'});st(rT2,8,{v:fm(`SUM(H${b0}:H${b1})`,n),nf:ACC});st(rT2,9,{v:'IDR',b:1,h:'center'});st(rT2,10,{v:fm(`J${rT}+J${rP}`,tp),nf:ACC});
+bd(rT2,7,'TB');bd(rT2,8,'TB');bd(rT2,9,'TB');bd(rT2,10,'TB');
+H(rG,41.25);fr(rG);st(rG,4,{v:'GRAND TOTAL ',b:1});st(rG,8,{v:'IDR',b:1,h:'center'});st(rG,10,{v:fm(`H${rT2}+J${rT2}`,g),nf:ACC});mg(rG,8,9);K[rG+',8']='';
+r++;H(r,6);fr(r);
+r++;H(r,7.5);for(let c=1;c<=10;c++)bd(r,c,'T');bd(r,1,'L');bd(r,10,'R');
+const rB=++r;H(rB,21.75);bd(rB,1,'LR');bd(rB,7,'L');st(rB,4,{v:'BALANCE TOTAL INVOICE :',b:1});st(rB,7,{v:'IDR',b:1,h:'left'});st(rB,8,{v:fm(`J${rG}`,g),b:1,h:'center',nf:ACC});
+bd(rB,8,'LTB');bd(rB,9,'TB');bd(rB,10,'RTB');mg(rB,8,10);
+r++;H(r,1.5);bd(r,1,'L');bd(r,7,'L');bd(r,10,'R');
+r++;H(r,6);for(let c=1;c<=10;c++)bd(r,c,'B');bd(r,1,'L');bd(r,7,'L');bd(r,10,'R');
+r++;H(r,24);
+st(r,1,{v:'Terbilang :',b:1,i:1});st(r,4,{v:(bil(Math.round(g))||'nol').replace(/\s+/g,' ').trim().toUpperCase()+' RUPIAH',b:1,i:1});
+for(let c=1;c<=10;c++)bd(r,c,'B');bd(r,1,'L');bd(r,2,'R');bd(r,10,'R');
+r++;H(r,6);
+r++;H(r,21);st(r,6,{v:d.pt,b:1,h:'center'});mg(r,6,10);
+for(let i=0;i<6;i++){r++;H(r,21)}
+r++;H(r,26.25);st(r,6,{v:d.ttd,b:1,h:'center'});mg(r,6,10);
+r++;H(r,14.25);
+const bank=String(d.bank).split('\n').filter(t=>t.trim()),ls=['Kindly remit the above total balance due to our nominated bank detail as follows :',...bank,'DETAILS : '+String(d.det).replace(/\s*\n\s*/g,' ')];
+ls.forEach((t,i)=>{r++;H(r,21);st(r,1,{v:t,sz:14,b:i>0&&i<ls.length-1&&/A\/C/i.test(t)});bd(r,1,'L');bd(r,6,'R');
+if(i==0)for(let c=1;c<=6;c++)bd(r,c,'T');if(i==ls.length-1)for(let c=1;c<=6;c++)bd(r,c,'B')});
+return {W:XW,H:Hh,C,K,M,last:r,g}}
+function buildWB(d,ExcelJS,bil){const m=layout(d,bil);if(!m)return null;
+const wb=new ExcelJS.Workbook(),ws=wb.addWorksheet('INVOICE',{views:[{showGridLines:false}]}),ln=s=>({style:s,color:{argb:'FF000000'}});
+ws.columns=m.W.map(w=>({width:w}));
+for(const r in m.H)ws.getRow(+r).height=m.H[r];
+for(const k in m.C){const [r,c]=k.split(',').map(Number),o=m.C[k],x=ws.getCell(r,c);if(o.v!==undefined)x.value=o.v;
+x.font={name:o.fn||'Calibri',size:o.sz||16,bold:!!o.b,italic:!!o.i};x.alignment={horizontal:o.h,vertical:'middle'};if(o.nf)x.numFmt=o.nf}
+for(const k in m.K){const [rr,cc]=k.split(',').map(Number),s=m.K[k],b={};
+if(s.includes('L'))b.left=ln('medium');if(s.includes('R'))b.right=ln('medium');if(s.includes('T'))b.top=ln('medium');if(s.includes('B'))b.bottom=ln('medium');
+if(s.includes('t'))b.top=ln('thin');if(s.includes('D'))b.bottom=ln('double');ws.getCell(rr,cc).border=b}
+m.M.forEach(x=>ws.mergeCells(x[0],x[1],x[2],x[3]));
+ws.pageSetup={paperSize:9,orientation:'portrait',fitToPage:true,fitToWidth:1,fitToHeight:1,horizontalCentered:true,margins:{left:.3,right:.3,top:.4,bottom:.4,header:.2,footer:.2},printArea:'A1:J'+m.last};
+return wb}
+function htmlInv(m){
+const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';'),W=m.W.map(w=>Math.round(w*7+5)),PW=W.reduce((a,b)=>a+b,0);
+const cov={},span={},un={};
+m.M.forEach(([r,c,r2,c2])=>{span[r+','+c]=c2-c+1;let s='';for(let j=c;j<=c2;j++){s+=m.K[r+','+j]||'';if(j>c)cov[r+','+j]=1}un[r+','+c]=s});
+let h=`<table style="border-collapse:collapse;table-layout:fixed;width:${PW}px"><colgroup>${W.map(w=>`<col style="width:${w}px">`).join('')}</colgroup>`;
+for(let r=1;r<=m.last;r++){h+=`<tr style="height:${(m.H[r]||15)*4/3}px">`;
+for(let c=1;c<=10;c++){const k=r+','+c;if(cov[k])continue;const o=m.C[k]||{},s=un[k]!==undefined?un[k]:(m.K[k]||'');
+let v=o.v;if(v&&typeof v==='object')v=v.result;const num=typeof v==='number';
+const txt=v===undefined||v===''?'':(o.nf&&num?Math.round(v).toLocaleString('en-US'):esc(v));
+const fam=o.fn==='Arial'?'Arial,Helvetica,sans-serif':'Calibri,Carlito,Arial,sans-serif';
+let css=`font:${o.i?'italic ':''}${o.b?'bold ':''}${(o.sz||16)*4/3}px ${fam};text-align:${o.h||(num?'right':'left')};`;
+if(o.nf)css+='padding-right:7px;';
+const bw='2px solid #000';if(s.includes('L'))css+='border-left:'+bw+';';if(s.includes('R'))css+='border-right:'+bw+';';
+if(s.includes('T'))css+='border-top:'+bw+';';if(s.includes('t'))css+='border-top:1px solid #000;';
+if(s.includes('B'))css+='border-bottom:'+bw+';';if(s.includes('D'))css+='border-bottom:3px double #000;';
+h+=`<td${span[k]>1?` colspan="${span[k]}"`:''} style="${css}">${txt}</td>`}
+h+='</tr>'}
+m.PW=PW;return h+'</table>'}
+/*XL-END*/
+
+$('xl').onclick=async()=>{
+if(!window.ExcelJS){$('msg').textContent='Library Excel gagal dimuat (perlu internet)';return}
+try{const wb=buildWB(d,ExcelJS,bil);if(!wb){$('msg').textContent='Tidak ada biaya bernilai di atas 0';return}
+const buf=await wb.xlsx.writeBuffer(),a=document.createElement('a');
+a.href=URL.createObjectURL(new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
+a.download='Invoice '+String(d.no||'baru').replace(/[\/\\:*?"<>|]/g,'-')+'.xlsx';
+document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1e4);$('msg').textContent='Excel diunduh'}
+catch(e){$('msg').textContent='Gagal membuat Excel'}};
+
+all();
+</script>
