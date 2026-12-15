@@ -33,12 +33,13 @@ details{margin-top:8px}summary{cursor:pointer;color:var(--ac)}.bar{margin-bottom
 #list{display:inline-block;position:relative;vertical-align:middle;max-width:100%}#ls{list-style:none;cursor:pointer;border:1px solid var(--line);border-radius:5px;padding:6px 10px;overflow-wrap:anywhere}#ls::-webkit-details-marker{display:none}#lm{position:absolute;left:0;top:calc(100% + 4px);z-index:5;width:max-content;min-width:100%;max-width:calc(100vw - 40px);max-height:300px;overflow:auto;background:var(--card);border:1px solid #8fc1ff;border-radius:6px;padding:4px}.fr{display:flex;gap:4px;align-items:center;margin:2px 0;padding:2px}.fr [data-load]{flex:1;min-width:0;text-align:left;color:#fff;border:0;overflow-wrap:anywhere}.fr [data-load]:hover{background:#16396e}.fr .rm{flex:none;width:32px;color:#fff;background:#a82323;border-color:#ff6b6b;font-weight:bold}
 #atas{display:flex;flex-wrap:wrap;align-items:center;gap:8px}#atas>button,#atas #ls,#atas .fn{box-sizing:border-box;height:42px;margin:0}#atas #ls{display:flex;align-items:center}#atas .nf{display:inline-flex;align-items:center;gap:4px;max-width:100%}#atas .nf .fn{min-width:0}#atas #msg:empty{display:none}#atas #list{margin:0;padding:0}
 #pdfx{position:absolute;left:-10000px;top:0;width:max-content;padding:4px;background:#fff;color:#000}#pdfx td{padding:0 3px;white-space:nowrap;vertical-align:middle;overflow:visible}
-.top,.top>span{flex-wrap:wrap;gap:6px}
+.top,.top>span{flex-wrap:wrap;gap:6px}.pvs.pdfm #pv .xh,.pvs.pdfm #xl2{display:none}.pvs:not(.pdfm) #pdf{display:none}
+@media print{#atas,.no{display:none!important}}.top>span{flex:1 1 100%;justify-content:flex-end}.top>b{flex:1 1 100%}
 </style>
-<main><section class="no" id="atas"><details id="list"><summary id="ls"></summary><div id="lm"></div></details> <button id="save">Simpan</button> <button id="new">Invoice baru</button> <button id="xl">Unduh Excel</button> <span class="nf"><input class="fn" placeholder="Nama file" aria-label="Nama file Excel" title="Nama file Excel (bisa diubah sebelum unduh)" style="width:210px">.xlsx</span> <button id="see">Lihat Excel</button> <button id="cpdf">Cetak PDF</button> <span id="msg"></span></section>
+<main><section class="no" id="atas"><details id="list"><summary id="ls"></summary><div id="lm"></div></details> <button id="save">Simpan</button> <button id="new">Invoice baru</button> <button id="xl">Unduh Excel</button> <span class="nf"><input class="fn" placeholder="Nama file" aria-label="Nama file Excel" title="Nama file Excel (bisa diubah sebelum unduh)" style="width:min(520px,100%)">.xlsx</span> <button id="see">Lihat Excel</button> <button id="cpdf">Cetak PDF</button> <span id="msg"></span></section>
 <section class="no"><div class="g" id="head"></div><div id="yel" style="margin-top:8px"></div><details><summary>Data lainnya (perusahaan, bank, tanda tangan, dll.)</summary><div class="g" id="more"></div></details></section>
 <section class="no"><div class="bar"><button id="add">+ Biaya</button> <button id="addh">+ Judul</button> <button id="adds">+ Sub judul</button> <button id="t0"></button> <button id="hideall">Sembunyikan semua</button></div><div id="sum"></div><div id="items"></div></section>
-<div class="pvs" id="pvw" role="dialog" aria-modal="true" aria-label="Lihat Excel"><div class="box"><div class="top no"><b>Tampilan Excel</b><span><input class="fn" placeholder="Nama file" aria-label="Nama file Excel" style="width:170px">.xlsx <button id="xl2">Unduh Excel</button> <button id="pdf">Unduh PDF</button> <button id="pr">Print</button> <button id="close">Tutup</button> <span id="pm" role="status"></span></span></div><div class="w" id="scr"><div id="pv"></div></div></div></div></main>
+<div class="pvs" id="pvw" role="dialog" aria-modal="true" aria-label="Lihat Excel"><div class="box"><div class="top no"><b id="pt">Tampilan Excel</b><span><input class="fn" placeholder="Nama file" aria-label="Nama file Excel" style="width:min(640px,100%);flex:1 1 100%"><span id="ext">.xlsx</span> <button id="xl2">Unduh Excel</button> <button id="pdf">Unduh PDF</button> <button id="pr">Print</button> <button id="close">Tutup</button> <span id="pm" role="status"></span></span></div><div class="w" id="scr"><div id="pv"></div></div></div></div></main>
 <dialog id="ask" aria-labelledby="askT"><p id="askT"></p><div><button id="askN" autofocus>Tidak</button><button id="askY">Ya, hapus</button></div></dialog>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
@@ -112,8 +113,9 @@ $('new').onclick=()=>{d=copy(d);d.no='';orig='';d.rows.forEach(x=>{if(!x.h)x.s=+
 function delFile(k){ask('Hapus file "'+k+'"? File yang dihapus tidak bisa dikembalikan.',()=>{const old=db[k];delete db[k];try{localStorage.setItem('inv',JSON.stringify(db));if(localStorage.getItem('last')===k)localStorage.removeItem('last')}catch(e){db[k]=old;$('msg').textContent='Gagal menghapus';return}if(orig===k)orig='';opts();view();$('msg').textContent='File dihapus: '+k})}
 $('lm').onclick=e=>{const b=e.target.closest('button');if(!b)return;const {load,rm}=b.dataset;$('list').open=false;if(rm!=null)delFile(rm);else if(db[load]){d=copy(db[load]);orig=load;all();$('msg').textContent=''}};
 document.addEventListener('click',e=>{if(!$('list').contains(e.target))$('list').open=false});
-const pop=on=>{$('pvw').classList.toggle('show',on);document.body.style.overflow=on?'hidden':'';if(on){fit();$('close').focus()}else $('see').focus()};
-$('see').onclick=$('cpdf').onclick=()=>{$('pm').textContent='';pop(true)};
+const pop=(on,pm)=>{$('pvw').classList.toggle('pdfm',!!pm);$('pt').textContent=pm?'Tampilan PDF':'Tampilan Excel';$('ext').textContent=pm?'.pdf':'.xlsx';$('pvw').classList.toggle('show',on);document.body.style.overflow=on?'hidden':'';if(on){fit();$('close').focus()}else $('see').focus()};
+$('see').onclick=()=>{$('pm').textContent='';pop(true)};
+$('cpdf').onclick=()=>{$('pm').textContent='';pop(true,true)};
 $('close').onclick=()=>pop(false);
 $('pvw').onclick=e=>{if(e.target===$('pvw'))pop(false)};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('pvw').classList.contains('show'))pop(false)});
@@ -221,9 +223,17 @@ h+='</tr>'}
 m.PW=PW;return h+'</table>'}
 /*XL-END*/
 
-let fnT=false;const autoFn=()=>'Invoice '+String(d.no||'baru').replace(/[\/\\:*?"<>|]/g,'-');
+let fnT=false;const autoFn=()=>{const bad=/[\/\\:*?"<>|]/g,no=String(d.no||'').trim(),re=String(d.re||'').split(/\r?\n/),
+l1=re[0]||'',l2=re.slice(1).join(' '),
+v=l1.match(/(TB\s*[A-Z]+\s*\d+)\s*\/\s*(BG\s*[A-Z]+\s*\d+)/i),
+j=l2.match(/\bdi\s+(Jetty\s+.+?)(?=\s+TO\s|\)|$)/i),
+op=/bongkar/i.test(l2)?'DISCHARGING':/muat/i.test(l2)?'LOADING':'';
+if(!no||!v)return 'Invoice '+(no||'baru').replace(bad,'-');
+const nm=no.split('/')[0].trim()+'.'+v[1].toUpperCase().replace(/\s+/g,' ')+' - '+v[2].toUpperCase().replace(/\s+/g,' '),
+det=[op,j?j[1].replace(/^(Jetty)\s+PT\.?\s+/i,'$1 ').replace(/\s+Gandus\b/ig,'').toUpperCase().replace(/\s+/g,' ').trim():''].filter(Boolean).join(' ');
+return (nm+(det?' ('+det+')':'')+' OKE').replace(bad,'-')};
 function syncFn(){if(!fnT)document.querySelectorAll('.fn').forEach(i=>i.value=autoFn())}
-document.addEventListener('input',e=>{const t=e.target;if(t.classList&&t.classList.contains('fn')){fnT=true;document.querySelectorAll('.fn').forEach(i=>{if(i!==t)i.value=t.value})}else if(t.dataset&&t.dataset.f==='no')syncFn()});
+document.addEventListener('input',e=>{const t=e.target;if(t.classList&&t.classList.contains('fn')){fnT=true;document.querySelectorAll('.fn').forEach(i=>{if(i!==t)i.value=t.value})}else{fnT=false;syncFn()}});
 $('pdf').onclick=async()=>{
 if(!window.html2canvas||!window.jspdf){$('pm').textContent='Library PDF gagal dimuat (perlu internet)';return}
 if(!CUR){$('pm').textContent='Tidak ada biaya bernilai di atas 0';return}
