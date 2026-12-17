@@ -103,11 +103,52 @@ details>summary{margin-top:8px;padding:10px 12px;border:1px solid var(--line);bo
 div.bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:flex-start}div.bar button,div.bar .tb>summary{flex:none!important;width:auto!important;font-size:13px!important;padding:6px 12px!important;min-height:0!important;border:1px solid var(--line)!important}div.bar .tb>div>button{width:100%!important}.tb{position:relative;display:inline-block;flex:none}.tb>summary{list-style:none;cursor:pointer;border:1px solid var(--line);border-radius:7px;padding:8px 14px;font-weight:bold;background:var(--card)}.tb>summary::-webkit-details-marker{display:none}.tb>div{position:absolute;left:0;top:calc(100% + 4px);z-index:20;display:flex;flex-direction:column;gap:4px;min-width:160px;padding:6px;background:var(--card);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 20px rgba(0,0,0,.5)}.tb>div>button{text-align:left;width:100%}
 div.bar>*{margin:0!important}div.bar .seg{flex:1;min-width:280px;display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}div.bar .seg button{flex:1 1 0!important;font-size:17px!important;padding:15px 10px!important;border:0!important;border-radius:0!important;margin:0;background:var(--card)}div.bar .seg button+button{border-left:1px solid var(--line)!important}div.bar .seg button[aria-pressed=true]{background:var(--ac);color:#000;font-weight:bold}div.bar .tb>summary{font-size:17px!important;padding:15px 20px!important}
 #sum{background:linear-gradient(135deg,#0f766e,#2563eb)!important;color:#fff!important;font-size:16px!important;font-weight:bold;padding:10px 16px!important;border:0!important;border-radius:12px!important;box-shadow:0 4px 14px rgba(37,99,235,.3);margin-bottom:8px!important}#tbx{margin-bottom:10px}div.bar .seg{border-radius:12px}div.bar .seg button[aria-pressed=true]{background:linear-gradient(135deg,#38bdf8,#818cf8)!important;color:#08112b!important}div.bar .tb>summary{background:linear-gradient(135deg,#10b981,#059669)!important;color:#fff;border-color:transparent!important;border-radius:12px}
-#tdlg{width:min(560px,92vw);max-height:86vh;padding:16px;border:1px solid #8fc1ff;border-radius:10px;background:var(--card);color:var(--fg);box-sizing:border-box;margin:8vh auto auto}#tdlg::backdrop{background:rgba(0,0,0,.65)}#tdlg .th{display:flex;justify-content:space-between;align-items:center;gap:8px}#tdlg h3{margin:0;font-size:19px}#tdlg #tx{width:34px;height:34px;padding:0;font-weight:bold}#tdlg small{display:block;margin:4px 0 10px;color:#a9c4f0}#tdlg #q{width:100%;box-sizing:border-box;margin-bottom:8px}#tdlg #lm{max-height:250px;overflow:auto;background:transparent;border:1px solid #8fc1ff;border-radius:6px;padding:4px}@media print{#tdlg,#bt{display:none!important}}#atas #new{background:#f59e0b;color:#1b1300;border-color:#fcd34d;font-weight:bold;border-radius:20px;padding:0 18px}#atas #new:hover{background:#fbbf24}#atas .nf{flex:1 1 380px;min-width:min(380px,100%)}#atas .nf .fn{flex:1;width:100%}</style>
-<main><div class="no" style="display:flex;align-items:center;gap:12px;max-width:1000px;margin:0 auto;padding:10px 12px"><a href="index.html" style="color:#7fb8ff;text-decoration:none;font:14px Arial,sans-serif">← Pilih perusahaan</a><button type="button" id="bt" class="no" aria-haspopup="dialog" style="background:#1565c0;color:#fff;border-color:#4d94ea;font-weight:bold;padding:5px 12px">📂 Invoice tersimpan <span id="bn"></span></button><b style="background:#1565c0;color:#fff;padding:3px 14px;border-radius:14px;font:bold 14px Arial,sans-serif;letter-spacing:.5px">MBP</b><span class="co">Invoice untuk <strong>PT. Maritim Barito Perkasa</strong></span><span class="wr">Warna <button type="button" data-w="biru" title="Biru" aria-label="Warna Biru" style="background:#3b82f6"></button><button type="button" data-w="hijau" title="Hijau laut" aria-label="Warna Hijau laut" style="background:#10b981"></button><button type="button" data-w="ungu" title="Ungu" aria-label="Warna Ungu" style="background:#8b5cf6"></button><button type="button" data-w="abu" title="Abu gelap" aria-label="Warna Abu gelap" style="background:#94a3b8"></button><button type="button" data-w="hitam" title="Hitam" aria-label="Warna Hitam" style="background:#18181b"></button></span></div><section class="no" id="atas"><button id="save">Simpan</button> <button id="new">＋ Invoice baru</button> <button id="xl">Unduh Excel</button> <span class="nf"><input class="fn" placeholder="Nama file" aria-label="Nama file Excel" title="Nama file Excel (bisa diubah sebelum unduh)" style="width:100%">.xlsx</span> <button id="see">Lihat Excel</button> <button id="cpdf">Cetak PDF</button> <span id="msg"></span></section>
-<section class="no"><h3 class="sh">Data invoice<small>Isi nomor, tanggal, dan keterangan kapal</small></h3><div class="g" id="head"></div><div id="yel" style="margin-top:8px"></div><details><summary>Data lainnya (perusahaan, bank, tanda tangan, dll.)</summary><div class="g" id="more"></div></details></section>
-<section class="no"><h3 class="sh">Rincian biaya<small>Centang biaya yang dipakai, lalu isi jumlahnya</small></h3><div class="bar"><details class="tb"><summary>+ Tambah ▾</summary><div><button id="add">+ Biaya</button><button id="addh">+ Judul</button><button id="adds">+ Sub judul</button></div></details> <span class="seg" role="group" aria-label="Biaya yang ditampilkan"><button type="button" data-v="sel">Dipilih</button><button type="button" data-v="all">Tampilkan semua</button><button type="button" data-v="head">Sembunyikan semua</button></span></div><div id="sum"></div><div class="tf" id="tbx"><div><label class="tg" title="Ceklis = ada dokumen, X kuning = tidak ada dokumen"><input type="checkbox" data-yk="bil" aria-label="Kuningkan Terbilang di Excel"><b></b></label><output id="tbl" aria-label="Terbilang"></output></div></div><div id="items"></div></section>
-<div class="pvs" id="pvw" role="dialog" aria-modal="true" aria-label="Lihat Excel"><div class="box"><div class="top no"><b id="pt">Tampilan Excel</b><span><input class="fn" placeholder="Nama file" aria-label="Nama file Excel" style="width:min(640px,100%);flex:1 1 100%"><span id="ext">.xlsx</span> <button id="xl2">Unduh Excel</button> <button id="pdf">Unduh PDF</button> <button id="pr">Print</button> <button id="close">Tutup</button> <span id="pm" role="status"></span></span></div><div class="w" id="scr"><div id="pv"></div></div><div class="xtabs no" id="xtabs" role="tablist"><button type="button" role="tab" data-t="INVOICE">INVOICE</button><button type="button" role="tab" data-t="PPN">PPN</button><button type="button" role="tab" data-t="NON PPN">NON PPN</button></div></div></div><dialog id="tdlg" class="no"><div class="th"><h3>Invoice tersimpan</h3><button type="button" id="tx" aria-label="Tutup" title="Tutup">✕</button></div><small id="tc"></small><input id="q" type="search" placeholder="Cari nomor invoice, kapal, tanggal…" aria-label="Cari invoice tersimpan" autocomplete="off"><div id="lm"></div></dialog></main>
+#tdlg{width:min(560px,92vw);max-height:86vh;padding:16px;border:1px solid #8fc1ff;border-radius:10px;background:var(--card);color:var(--fg);box-sizing:border-box;margin:8vh auto auto}#tdlg::backdrop{background:rgba(0,0,0,.65)}#tdlg .th{display:flex;justify-content:space-between;align-items:center;gap:8px}#tdlg h3{margin:0;font-size:19px}#tdlg #tx{width:34px;height:34px;padding:0;font-weight:bold}#tdlg small{display:block;margin:4px 0 10px;color:#a9c4f0}#tdlg #q{width:100%;box-sizing:border-box;margin-bottom:8px}#tdlg #lm{max-height:250px;overflow:auto;background:transparent;border:1px solid #8fc1ff;border-radius:6px;padding:4px}@media print{#tdlg,#bt{display:none!important}}#atas #new{background:#f59e0b;color:#1b1300;border-color:#fcd34d;font-weight:bold;border-radius:20px;padding:0 18px}#atas #new:hover{background:#fbbf24}#atas .nf{flex:1 1 380px;min-width:min(380px,100%)}#atas .nf .fn{flex:1;width:100%}#tsb{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}#tsb .tsi b{display:block;font-size:17px;color:#fff}#tsb .tsi small{display:block;margin-top:2px;font-size:13px;color:#a9c4f0}#bt{background:#1565c0;color:#fff;border-color:#4d94ea;font-weight:bold;padding:8px 18px;height:42px;cursor:pointer}.wr{margin-left:auto}@media screen{body{padding-left:248px}}#sb{position:fixed;left:0;top:0;bottom:0;width:248px;box-sizing:border-box;padding:18px 14px;display:flex;flex-direction:column;gap:20px;background:linear-gradient(180deg,var(--co) 0,var(--card) 240px);border-right:1px solid var(--line);z-index:5;overflow:auto}#sb .sbb{display:flex;flex-direction:column;gap:10px}#sb .sbb b{align-self:flex-start;background:#fff;color:var(--co);font:bold 24px Arial,sans-serif;padding:6px 16px;border-radius:14px;letter-spacing:.5px}#sb .co{font-size:13px;color:#dbe8ff}#sb .co strong{display:block;margin-top:2px;font-size:17px;color:#fff}#sb .snav{display:flex;flex-direction:column;gap:8px}#sb .snav a,#sb .snav button{display:flex;align-items:center;gap:8px;box-sizing:border-box;width:100%;height:auto;padding:10px 12px;border-radius:8px;text-align:left;text-decoration:none;font:bold 14px Arial,sans-serif;color:#fff;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.06);cursor:pointer}#sb .snav a:hover{background:rgba(255,255,255,.14)}#sb .snav button{background:#1565c0;border-color:#4d94ea}#sb .snav button:hover{background:#1c74d6}#sb .wr{margin:auto 0 0;flex-wrap:nowrap;gap:6px}#sb .wr button{width:26px;height:26px;flex:none}@media screen and (max-width:980px){body{padding-left:0}#sb{position:static;width:auto;border-right:0;border-radius:12px;margin-bottom:12px;background:linear-gradient(100deg,var(--co),var(--card) 80%)}#sb .wr{margin-top:0}}#sb{width:320px}@media screen{body{padding-left:320px}}#sb h4{margin:0 0 2px;font:bold 11px Arial,sans-serif;letter-spacing:1.2px;text-transform:uppercase;color:#a9c9f7}#sb .sgm{display:flex;flex-direction:column;gap:8px}#sb .stl{display:flex;flex-direction:column;gap:20px}#sb .sg{display:flex;flex-direction:column;gap:8px}#sb .stl .bx{display:flex;align-items:center;justify-content:flex-start;gap:12px;box-sizing:border-box;width:100%;min-width:0;height:auto;min-height:56px;margin:0;padding:8px 12px;border-radius:12px;text-align:left;color:#fff;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);cursor:pointer;transition:transform .15s,filter .15s}#sb .stl .bx:hover{filter:brightness(1.15);transform:translateX(2px)}#sb .stl .bx i{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:rgba(0,0,0,.25);font-style:normal;font-size:18px}#sb .stl .bx span{display:flex;flex-direction:column;gap:1px;line-height:1.25;color:inherit}#sb .stl .bx b{font:bold 15px Arial,sans-serif;color:inherit}#sb .stl .bx small{font:12px Arial,sans-serif;color:inherit;opacity:.85}#sb .stl .g{background:#12803c;border-color:#5ee08f}#sb .stl .o{background:#f59e0b;border-color:#fcd34d;color:#1b1300}#sb .stl .o i{background:rgba(255,255,255,.4)}#sb .stl .t{background:#0f6b4f;border-color:#57d3ac}#sb .stl .s{background:#2f3b57;border-color:#7b93c6}#sb .stl .p{background:#a82323;border-color:#ff8a8a}#sb .stl .fl{display:flex;flex-direction:column;gap:6px;font:bold 13px Arial,sans-serif;color:#dbe8ff}#sb .stl .nf2{display:flex;align-items:center;gap:6px;font:inherit}#sb .stl .nf2 em{font-style:normal;font-weight:bold;color:#fff;font-size:14px}#sb .stl .nf2 .fn{flex:1;min-width:0;width:100%;box-sizing:border-box;height:44px;margin:0;padding:0 10px;font-size:14px}#sb .stl .m2{padding:8px 12px;border-radius:8px;border-left:4px solid #5ee08f;background:rgba(94,224,143,.15);font:13px Arial,sans-serif;color:#fff}#sb .stl .m2:empty{display:none}#sb .wr{padding-top:14px;border-top:1px solid rgba(255,255,255,.2)}@media screen and (max-width:980px){body{padding-left:0}#sb{width:auto}#sb .stl{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}#sb .stl .m2{grid-column:1/-1}}#tdlg{width:min(820px,94vw)}#tdlg .lh{display:flex;gap:4px;padding:8px 10px;margin-top:4px;font:12px Arial,sans-serif;letter-spacing:.5px;color:#a9c4f0;border-bottom:1px solid #8fc1ff55}#tdlg .lh span:first-child{flex:1}#tdlg .lh span:last-child{width:190px;text-align:right;padding-right:78px}#tdlg #lm{max-height:min(420px,55vh);border:0;border-radius:0;padding:0}#tdlg #lm .fr{margin:0;padding:4px 6px;gap:8px;border-bottom:1px solid #8fc1ff33}#tdlg #lm .fr:hover{background:#16396e55}#tdlg #lm .fr.on{background:#16396e}#tdlg #lm .fr [data-load]{display:block;padding:8px 10px;background:transparent;overflow:hidden;overflow-wrap:normal;cursor:pointer}#tdlg #lm .fr [data-load]:hover{background:transparent}#tdlg #lm .fr [data-load] b{display:block;font:15px Arial,sans-serif;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#tdlg #lm .fr [data-load] small{display:block;margin-top:2px;font:12px Arial,sans-serif;color:#a9c4f0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#tdlg #lm .fr .tg{width:130px;text-align:right;font-size:13px;color:#cfe0ff;white-space:normal}#tdlg #lm .fr .rm{width:auto;padding:6px 12px;background:transparent;border-color:#ff6b6b88;color:#ff9a9a;font-weight:normal;font-size:12px}#tdlg #lm .fr .rm:hover{background:#a82323;color:#fff}@media(max-width:560px){#tdlg .lh{display:none}#tdlg #lm .fr{flex-wrap:wrap}#tdlg #lm .fr [data-load]{flex:1 1 100%}#tdlg #lm .fr .tg{flex:1;width:auto;text-align:left;padding-left:10px}}#tdlg{width:min(980px,95vw)}#tdlg .rt{display:flex;gap:26px;margin:16px 0 0}#tdlg .rt b{padding:6px 2px;font:bold 16px Arial,sans-serif;color:#fff;border-bottom:3px solid #3ecf8e}#tdlg .lh2{display:flex;align-items:center;gap:8px;padding:10px 6px;margin-top:0;font:13px Arial,sans-serif;color:#a9c4f0;border-bottom:1px solid #8fc1ff55}#tdlg .lh2 .a{flex:none;width:34px}#tdlg .lh2 .b{flex:1;padding-left:10px}#tdlg .lh2 .c{flex:none;width:130px;text-align:right}#tdlg .lh2 .d{flex:none;width:70px}#tdlg #lm .fr{padding:6px;min-height:58px}#tdlg #lm .fr .xi{flex:none;display:grid;place-items:center;width:26px;height:26px;margin:0 4px 0 4px;border-radius:5px;background:#217346;color:#fff;font:bold 15px Arial,sans-serif}#tdlg #lm .fr [data-load]{padding:6px 10px}#tdlg #lm .fr .rm{flex:none;width:70px;padding:6px 0;text-align:center}@media(max-width:560px){#tdlg .lh2{display:none}#tdlg #lm .fr .xi{display:none}}#tdlg[open]{position:static;display:block;width:auto;max-width:none;max-height:none;margin:0 0 12px;padding:20px;border:1px solid var(--line);border-top:4px solid var(--co);border-radius:12px;box-shadow:0 10px 28px rgba(0,0,0,.35)}main:has(#tdlg[open])>section.no{display:none}#tdlg #lm{max-height:none}#tdlg #tx{width:auto;height:42px;padding:0 16px;font:bold 14px Arial,sans-serif;background:#1565c0;color:#fff;border-color:#4d94ea;cursor:pointer}#tdlg #tx:hover{background:#1c74d6}#tdlg .th h3{font-size:22px}#tdlg #q{height:44px;font-size:15px}@media screen{.pvs.show{position:static;inset:auto;z-index:auto;display:block;background:none;padding:0;margin:0 0 12px}.pvs.show .box{max-width:none;max-height:none;width:auto;overflow:visible;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--co);border-radius:12px;box-shadow:0 10px 28px rgba(0,0,0,.35)}.pvs.show .top{position:sticky;top:0;z-index:4;padding:14px 20px;background:var(--card);border-radius:12px 12px 0 0}.pvs.show .top>b{font-size:22px;color:#fff}.pvs.show #scr{overflow:auto;max-height:none}.pvs.show .xtabs{position:sticky;bottom:0;z-index:4}main:has(.pvs.show)>section.no,main:has(.pvs.show)>#tdlg{display:none!important}#close{background:#1565c0;color:#fff;border-color:#4d94ea;font-weight:bold}}@media screen{.pvs.show .top{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:12px;padding:16px 20px}.pvs.show .top .th2{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.pvs.show .top .th2 b{flex:none;font-size:22px;color:#fff}.pvs.show .top .tr2{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.pvs.show .top .tr2 .fn{flex:1 1 320px!important;width:auto!important;min-width:0;height:44px;margin:0;padding:0 12px;font-size:15px}.pvs.show .top .tr2 #ext{font-weight:bold;color:#fff;font-size:15px}.pvs.show .top .tr2 button,.pvs.show .top .th2 button{height:44px;min-width:0;margin:0;padding:0 20px;font-weight:bold;font-size:14px;color:#fff}.pvs.show #xl2{background:#0f6b4f;border-color:#57d3ac}.pvs.show #pdf{background:#a82323;border-color:#ff8a8a}.pvs.show #pr{background:#2f3b57;border-color:#7b93c6}.pvs.show .top>span#pm{flex:none;justify-content:flex-start;font-size:13px;color:#dbe8ff}.pvs.show .top>span#pm:empty{display:none}}@media screen{.pvs.show .top .tr2{display:grid;grid-template-columns:minmax(0,1fr);grid-auto-flow:column;grid-auto-columns:auto;align-items:center;gap:8px}.pvs.show .top .tr2 .fn{width:100%!important}}@media screen and (max-width:640px){.pvs.show .top .tr2{grid-auto-flow:row;grid-template-columns:1fr 1fr}.pvs.show .top .tr2 .fn{grid-column:1/-1}.pvs.show .top .tr2 #ext{display:none}}</style>
+<style>
+/* tampilan menu kiri dibuat ringkas: satu kolom */
+#sb .stl{gap:14px!important}
+#sb .stl .bx small{display:none!important}
+#sb .stl .bx{min-height:42px!important;padding:6px 14px!important;width:100%!important}
+#sb .stl .bx b{font-size:15px!important}
+#sb .stl>.sg{display:flex!important;flex-direction:column!important;gap:8px!important}
+#sb .stl>.sg>h4{margin:0}
+#dirx{width:100%}
+#dirx>summary{border:0!important;padding:2px 4px!important;font-size:12px!important;opacity:.85;background:none!important}
+#dirx .bx{min-height:38px!important}
+#autol{display:flex;flex-direction:row!important;align-items:center;gap:8px;font-size:13px!important;width:100%}
+#autol input{flex:none}
+#sb .stl .fl{font-size:12px!important;gap:4px!important}
+#sb .stl .nf2 .fn{height:38px!important}
+#sb .stl .m2{padding:6px 10px!important;font-size:12px!important}
+#nfbar{margin:0 0 14px}
+#nfbar .fl{display:flex;flex-direction:row;align-items:center;gap:10px;font:bold 14px Arial,sans-serif;color:var(--ac)}
+#nfbar .fl>*{width:auto}
+#nfbar .nf2{display:flex;flex:1;align-items:center;gap:6px;min-width:0}
+#nfbar .nf2 .fn{flex:1;min-width:0;width:100%;height:40px;margin:0;padding:0 10px;font-size:14px}
+#nfbar .nf2 em{font-style:normal;font-weight:bold;color:#fff}
+@media(max-width:560px){#nfbar .fl{flex-direction:column;align-items:stretch;gap:4px}}
+#tbx{margin:10px 0 14px}
+#yel .tf>div+div{margin-top:6px}
+#yel>.tf+.tf{margin-top:12px}
+@media screen{
+/* bar atas tampilan Excel: satu baris */
+.pvs.show .top{display:flex!important;flex-direction:row!important;align-items:center!important;flex-wrap:wrap!important;gap:8px!important;padding:8px 14px!important}
+.pvs.show .top .th2,.pvs.show .top .tr2{display:contents!important}
+.pvs.show .top #pt{display:none!important}
+.pvs.show .top #close{order:0}
+.pvs.show .top .fn{order:1;flex:1 1 220px!important;width:auto!important;min-width:0;height:40px!important;font-size:14px!important}
+.pvs.show .top #ext{order:2;font-size:14px!important}
+.pvs.show .top #xl2,.pvs.show .top #pdf{order:3}
+.pvs.show .top #pr{order:4}
+.pvs.show .top button{height:40px!important;padding:0 14px!important;font-size:14px!important;margin:0!important}
+.pvs.show .top>span#pm{order:5;flex:1 1 100%!important}
+}
+@media print{.pvs .top,.pvs.show .top,.box .top{display:none!important}}
+</style>
+<main><aside class="no" id="sb"><div class="sbb"><b>MBP</b><span class="co">Invoice untuk <strong>PT. Maritim Barito Perkasa</strong></span></div><div class="sgm"><h4>Menu</h4><nav class="snav"><a href="index.html">← Pilih perusahaan</a><button type="button" id="bt" aria-haspopup="dialog">Invoice tersimpan <span id="bn"></span></button></nav></div><div class="stl" role="group" aria-label="Aksi invoice"><div class="sg"><h4>Simpan</h4><button type="button" id="save" class="bx g"><span><b>Simpan</b><small>Simpan di browser ini</small></span></button><button type="button" id="new" class="bx o"><span><b>Invoice baru</b><small>Salin data, isi nomor baru</small></span></button><details id="dirx" style="margin:0"><summary id="dirs" style="cursor:pointer;padding:8px 12px;border:1px solid rgba(255,255,255,.35);border-radius:10px;color:#dbe8ff;font:13px Arial,sans-serif;list-style:none">📁 Simpan ke folder (opsional)</summary><div style="display:flex;flex-direction:column;gap:8px;margin-top:8px"><button type="button" id="dirb" class="bx s" style="min-height:44px"><span><b>Pilih folder simpan</b><small>Agar file tersimpan di komputer</small></span></button><button type="button" id="dirr" class="bx s" style="display:none;min-height:44px"><span><b>Muat ulang dari folder</b><small>Ambil perubahan dari file di folder</small></span></button><label id="autol" class="fl" style="display:none;flex-direction:row;align-items:center;gap:8px;font-weight:normal"><input type="checkbox" id="auto" checked style="width:auto;margin:0"> Simpan otomatis setiap ada perubahan</label></div></details></div><span class="m2" id="msg" aria-live="polite"></span><div class="sg"><h4>Unduh &amp; cetak</h4><button type="button" id="see" class="bx s"><span><b>Lihat Excel</b><small>Pratinjau sebelum unduh</small></span></button><button type="button" id="xl" class="bx t"><span><b>Unduh Excel</b><small>Simpan sebagai file .xlsx</small></span></button><button type="button" id="cpdf" class="bx p"><span><b>Cetak PDF</b><small>Cetak atau simpan sebagai PDF</small></span></button></div></div><span class="wr">Warna <button type="button" data-w="biru" title="Biru" aria-label="Warna Biru" style="background:#3b82f6"></button><button type="button" data-w="hijau" title="Hijau laut" aria-label="Warna Hijau laut" style="background:#10b981"></button><button type="button" data-w="ungu" title="Ungu" aria-label="Warna Ungu" style="background:#8b5cf6"></button><button type="button" data-w="abu" title="Abu gelap" aria-label="Warna Abu gelap" style="background:#94a3b8"></button><button type="button" data-w="hitam" title="Hitam" aria-label="Warna Hitam" style="background:#18181b"></button></span></aside>
+<section class="no"><h3 class="sh">Data invoice<small>Isi nomor, tanggal, dan keterangan kapal</small></h3><div id="nfbar"><label class="fl">Nama file<span class="nf2"><input class="fn" placeholder="Nama file" aria-label="Nama file Excel" title="Nama file Excel (bisa diubah sebelum unduh)"><em>.xlsx</em></span></label></div><div class="g" id="head"></div><div id="yel" style="margin-top:8px"></div><div id="sum" style="margin-top:12px"></div><div class="tf" id="tbx"><div><label class="tg" title="Ceklis = ada dokumen, X kuning = tidak ada dokumen"><input type="checkbox" data-yk="bil" aria-label="Kuningkan Terbilang di Excel"><b></b></label><output id="tbl" aria-label="Terbilang"></output></div></div><details><summary>Data lainnya (perusahaan, bank, tanda tangan, dll.)</summary><div class="g" id="more"></div></details></section>
+<section class="no"><h3 class="sh">Rincian biaya<small>Centang biaya yang dipakai, lalu isi jumlahnya</small></h3><div class="bar"><details class="tb"><summary>+ Tambah ▾</summary><div><button id="add">+ Biaya</button><button id="addh">+ Judul</button><button id="adds">+ Sub judul</button></div></details> <span class="seg" role="group" aria-label="Biaya yang ditampilkan"><button type="button" data-v="sel">Dipilih</button><button type="button" data-v="all">Tampilkan semua</button><button type="button" data-v="head">Sembunyikan semua</button></span></div><div id="items"></div></section>
+<div class="pvs" id="pvw" role="dialog" aria-modal="true" aria-label="Lihat Excel"><div class="box"><div class="top no"><div class="th2"><b id="pt">Tampilan Excel</b><button id="close">← Kembali</button></div><div class="tr2"><input class="fn" placeholder="Nama file" aria-label="Nama file Excel" style="width:min(640px,100%);flex:1 1 100%"><span id="ext">.xlsx</span><button id="xl2">Unduh Excel</button><button id="pdf">Unduh PDF</button><button id="pr">Print</button></div><span id="pm" role="status"></span></div><div class="w" id="scr"><div id="pv"></div></div><div class="xtabs no" id="xtabs" role="tablist"><button type="button" role="tab" data-t="INVOICE">INVOICE</button><button type="button" role="tab" data-t="PPN">PPN</button><button type="button" role="tab" data-t="NON PPN">NON PPN</button></div></div></div><dialog id="tdlg" class="no"><div class="th"><h3>Invoice tersimpan</h3><button type="button" id="tx" aria-label="Kembali ke invoice" title="Kembali ke invoice">← Kembali ke invoice</button></div><small id="tc"></small><input id="q" type="search" placeholder="Cari nomor invoice, kapal, tanggal…" aria-label="Cari invoice tersimpan" autocomplete="off"><div class="rt"><b>Terbaru</b></div><div class="lh2"><span class="a"></span><span class="b">Nama</span><span class="c">Tanggal dibuat</span><span class="d"></span></div><div id="lm"></div></dialog></main>
 <dialog id="ask" aria-labelledby="askT"><p id="askT"></p><div><button id="askN" autofocus>Tidak</button><button id="askY">Ya, hapus</button></div></dialog>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
@@ -124,7 +165,7 @@ if(n<200)return 'seratus '+bil(n-100);if(n<1000)return bil(Math.floor(n/100))+' 
 for(const [v,w] of [[1e12,'triliun'],[1e9,'miliar'],[1e6,'juta'],[1e3,'ribu']])if(n>=v)return bil(Math.floor(n/v))+' '+w+' '+bil(n%v)}
 const F1=['no','tgl','eta','call'];
 const tg=(k,on)=>`<label class="tg" title="Ceklis = ada dokumen, X kuning = tidak ada dokumen"><input type="checkbox" data-yk="${k}" aria-label="Kuningkan ${F[k]} di Excel"${on?' checked':''}><b></b></label>`;
-function fld(k){return F1.includes(k)?`<div class="tf"><span>${F[k]}</span><div>${tg(k,(d.yl||YL0)[k])}<input data-f="${k}" aria-label="${F[k]}" value="${E(d[k])}"></div></div>`:fld1(k)}
+function fld(k){return F1.includes(k)?`<div class="tf"><span>${F[k]}</span><div>${k==='tgl'?'':tg(k,k==='no'?((d.yl||YL0).no||(d.yl||YL0).tgl):(d.yl||YL0)[k]).replace('Ceklis = ada dokumen, X kuning = tidak ada dokumen',k==='no'?'Kuning untuk No. Invoice dan Tanggal. Ceklis = ada dokumen, X kuning = tidak ada dokumen':'Ceklis = ada dokumen, X kuning = tidak ada dokumen')}<input data-f="${k}" aria-label="${F[k]}" value="${E(d[k])}"></div></div>`:fld1(k)}
 function fld1(k){const m=['kepada','re','bank','det'].includes(k);return `<label>${F[k]}${m?`<textarea rows="${k==='re'?3:4}" data-f="${k}">${E(d[k])}</textarea>`:`<input data-f="${k}" value="${E(d[k])}">`}</label>`}
 function koma(v){let t=String(v==null?'':v).replace(/[^\d.\-]/g,'');const m=t.match(/^([^.]*)\.(\d{0,2})$/),dec=m?'.'+m[2]:'';t=(m?m[1]:t).replace(/\./g,'');return t.replace(/\B(?=(\d{3})+(?!\d))/g,',')+dec}
 function rapikan(t){const pos=t.selectionStart,n=t.value.slice(0,pos).replace(/[^\d\-]/g,'').length,v=koma(t.value);if(v===t.value)return;t.value=v;let i=0,c=0;while(i<v.length&&c<n){if(/[\d\-]/.test(v[i]))c++;i++}if(t.value[i]==='.'&&/\.$/.test(v))i++;t.setSelectionRange(i,i)}
@@ -138,16 +179,17 @@ $('items').innerHTML='<div class="rh" aria-hidden="true"><span class="sl">Pilih<
 function kids(i){const n=/^\d/.test(d.rows[i].k),o=[];for(let j=+i+1;j<d.rows.length;j++){const x=d.rows[j];if(x.h){if(!n||/^\d/.test(x.k))break}else o.push(x)}return o}
 function selBox(x,i){if(x.h&&/^\d/.test(x.k))return '<span></span>';const c=x.h?kids(i):[x],on=c.some(isSel);return `<input type="checkbox" class="sel" data-sel="${i}"${on?' checked':''}${c.length?'':' disabled'} aria-label="Pilih ${x.h?'semua di bawah judul':'baris'}">`}
 $('items').addEventListener('change',e=>{const i=e.target.dataset.sel;if(i==null)return;const x=d.rows[i];(x.h?kids(i):[x]).forEach(y=>y.s=e.target.checked?1:0);form();view()});
+function tglRel(t){if(!t)return'tanggal tidak tercatat';const m=Math.floor((Date.now()-t)/6e4);if(m<1)return'Baru saja';if(m<60)return m+' mnt lalu';const h=Math.floor(m/60);if(h<24)return h+' jam lalu';const dd=Math.floor(h/24);if(dd<7)return dd+' hari lalu';return new Date(t).toLocaleDateString('id-ID',{day:'2-digit',month:'short',year:'numeric'})}
 function tglBuat(t){return t?new Date(t).toLocaleString('id-ID',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}):'tanggal tidak tercatat'}
 function opts(){const q=($('q').value||'').trim().toLowerCase(),K=Object.keys(db).map((k,i)=>({k,i,t:db[k].dibuat||0})).sort((x,y)=>y.t-x.t||y.i-x.i),
 F=K.filter(o=>!q||[o.k,db[o.k].tgl,db[o.k].kepada,db[o.k].re,db[o.k].det,db[o.k].attn,tglBuat(o.t)].join(' ').toLowerCase().includes(q));
 const L=q?F:F.slice(0,5);$('bn').textContent=K.length?'('+K.length+')':'';$('tc').textContent=K.length?(q?F.length+' dari '+K.length+' invoice cocok':'Menampilkan '+L.length+' terbaru dari '+K.length+'. Ketik di kolom cari untuk invoice lainnya'):'Belum ada invoice tersimpan';
-$('lm').innerHTML=L.length?L.map(o=>`<div class="fr${o.k===orig?' on':''}"><button type="button" data-load="${E(o.k)}">${E(o.k)}</button><span class="tg">${E(tglBuat(o.t))}</span><button type="button" class="rm" data-rm="${E(o.k)}" title="Hapus file" aria-label="Hapus file ${E(o.k)}">✕</button></div>`).join(''):'<div class="fr">Tidak ada invoice yang cocok</div>'}
+$('lm').innerHTML=L.length?L.map(o=>`<div class="fr${o.k===orig?' on':''}"><span class="xi" aria-hidden="true">X</span><button type="button" data-load="${E(o.k)}"><b>${E(o.k)}</b><small>${E([db[o.k].tgl,db[o.k].det].filter(Boolean).join(' · ')||'-')}</small></button><span class="tg" title="${E(tglBuat(o.t))}">${E(tglRel(o.t))}</span><button type="button" class="rm" data-rm="${E(o.k)}" title="Hapus file" aria-label="Hapus file ${E(o.k)}">Hapus</button></div>`).join(''):'<div class="fr">Tidak ada invoice yang cocok</div>'}
 let CUR=null,TAB='INVOICE';
 const sheetD=(d,t)=>t==='INVOICE'?d:Object.assign({},d,{rows:d.rows.map(x=>x.h||!!x.p===(t==='PPN')?x:Object.assign({},x,{a:0}))});
 const tabsUI=()=>document.querySelectorAll('#xtabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===TAB));
 function fit(){const p=$('pv');if(!CUR)return;const w=$('scr').clientWidth;p.style.zoom=w?Math.min(1,(w-16)/(CUR.PW+32)):1}
-function view(){try{localStorage.setItem('cur',JSON.stringify(d));localStorage.setItem('orig',orig)}catch(e){}
+function view(){window.DISK&&DISK.chg();try{localStorage.setItem('cur',JSON.stringify(d));localStorage.setItem('orig',orig)}catch(e){}
 let a=0,n=0;d.rows.forEach(x=>{if(!x.h&&+x.a){x.p?a+=+x.a:n+=+x.a}});const g=n+a+a*11/12*.12;
 $('sum').textContent='Grand total (sudah termasuk PPN 12%): Rp '+rp(g);
 document.querySelector('#tbx input').checked=(d.yl||YL0).bil!==0;
@@ -157,9 +199,9 @@ function all(){form();opts();view();fnT=false;syncFn()}
 const dup=()=>{const no=String(d.no||'').trim();$('msg').textContent=db[no]&&no!==orig?'⚠ Invoice sudah ada':''};
 document.addEventListener('input',e=>{const t=e.target,s=t.dataset;if(s.f){d[s.f]=t.value;if(s.f==='no')dup()}else if(s.i){const x=d.rows[s.i];if(s.k==='a')rapikan(t);x[s.k]=s.k==='a'?+t.value.replace(/,/g,'')||0:s.k==='p'?+t.value:t.value;}else return;view()});
 $('items').onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=b.dataset;if(t.yw!=null){const x=d.rows[t.yw];x.y=x.y?0:1;form();view()}else if(t.del!=null){const x=d.rows[t.del];ask('Hapus baris "'+((x.k||'')+' '+(x.d||'')).trim()+'"?',()=>{d.rows.splice(t.del,1);form();view()})}};
-function yelRender(){const y=d.yl||YL0,re=String(d.re||'').split('\n');
-$('yel').innerHTML='<div class="yre"><div class="yh">Keterangan kapal (Re.): ✓ = ada dokumen, ✕ = tidak ada dokumen</div>'+re.map((t,i)=>`<div class="yr"><label><input type="checkbox" data-yk="re${i}"${y['re'+i]?' checked':''}><b style="align-self:stretch;flex:1;display:flex;align-items:center;justify-content:center" title="Baris ${i+1}: ceklis = ada dokumen, X kuning = tidak ada dokumen"></b></label><textarea class="ret" rows="1" data-re="${i}" aria-label="Re baris ${i+1}">${E(t)}</textarea><button type="button" data-redel="${i}" title="Hapus baris">✕</button></div>`).join('')+'<div class="yr"><button type="button" data-readd>+ Tambah baris</button></div></div>'+`<div class="tf"><span>${F.det}</span><div>${tg('det',y.det!==0)}<textarea rows="1" data-f="det" aria-label="${F.det}">${E(d.det)}</textarea></div></div>`+''}
-document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.yk;if(!k)return;d.yl=d.yl||Object.assign({},YL0);d.yl[k]=e.target.checked?1:0;view()});
+function yelRender(){const y=d.yl||YL0;let re=String(d.re||'').split('\n');if(re.length!==2){re=[re[0]||'',re.slice(1).join(' ')];d.re=re.join('\n')}
+$('yel').innerHTML='<div class="tf"><span>Re.</span>'+re.map((t,i)=>`<div><label class="tg" title="Ceklis = ada dokumen, X kuning = tidak ada dokumen"><input type="checkbox" data-yk="re${i}" aria-label="Kuningkan Re baris ${i+1} di Excel"${y['re'+i]?' checked':''}><b></b></label><textarea class="ret" rows="1" data-re="${i}" aria-label="Re baris ${i+1}">${E(t)}</textarea></div>`).join('')+'</div>'+`<div class="tf"><span>${F.det}</span><div>${tg('det',y.det!==0)}<textarea rows="1" data-f="det" aria-label="${F.det}">${E(d.det)}</textarea></div></div>`+''}
+document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.yk;if(!k)return;d.yl=d.yl||Object.assign({},YL0);d.yl[k]=e.target.checked?1:0;if(k==='no')d.yl.tgl=d.yl.no;view()});
 document.addEventListener('input',e=>{const i=e.target.dataset&&e.target.dataset.re;if(i==null)return;const L=String(d.re||'').split('\n');L[i]=e.target.value;d.re=L.join('\n');view()});
 function reEdit(s){const L=String(d.re||'').split('\n');d.yl=Object.assign({},d.yl||YL0);const Y=L.map((t,i)=>d.yl['re'+i]?1:0);if(s.readd!=null){L.push('');Y.push(0)}else{L.splice(+s.redel,1);Y.splice(+s.redel,1);if(!L.length){L.push('');Y.push(0)}}Object.keys(d.yl).forEach(k=>{if(/^re\d+$/.test(k))delete d.yl[k]});Y.forEach((v,i)=>d.yl['re'+i]=v);d.re=L.join('\n');yelRender();view()}
 document.addEventListener('click',e=>{const s=e.target.dataset;if(!s)return;if(s.readd!=null)reEdit(s);else if(s.redel!=null){const i=s.redel;ask('Hapus baris Re '+(+i+1)+'?',()=>reEdit({redel:i}))}});
@@ -185,17 +227,17 @@ $('adds').onclick=()=>{shut=false;hide0=false;d.rows.unshift({h:1,k:'A.',d:''});
 $('save').onclick=()=>{const no=String(d.no||'').trim();
 if(!no){$('msg').textContent='⚠ Isi nomor invoice dulu';return}
 if(db[no]&&no!==orig){$('msg').textContent='⚠ Invoice sudah ada: '+no+'. Ganti nomor invoice.';return}
-d.dibuat=(db[no]&&no===orig&&db[no].dibuat)||Date.now();db[no]=copy(d);try{localStorage.setItem('inv',JSON.stringify(db));localStorage.setItem('last',no);orig=no;$('msg').textContent='Tersimpan'}catch(e){$('msg').textContent='Gagal menyimpan di browser ini'}opts();form();view()};
+d.dibuat=(db[no]&&no===orig&&db[no].dibuat)||Date.now();db[no]=copy(d);try{localStorage.setItem('inv',JSON.stringify(db));localStorage.setItem('last',no);orig=no;$('msg').textContent='Tersimpan'}catch(e){$('msg').textContent='Gagal menyimpan di browser ini'}opts();form();view();window.DISK&&DISK.saved()};
 $('new').onclick=()=>{d=copy(d);d.no='';delete d.dibuat;orig='';d.rows.forEach(x=>{if(!x.h)x.s=+x.a?1:0});hide0=true;shut=false;d.tgl=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});all();$('msg').textContent='Isi nomor invoice baru, lalu Simpan'};
-function delFile(k){ask('Hapus file "'+k+'"? File yang dihapus tidak bisa dikembalikan.',()=>{const old=db[k];delete db[k];try{localStorage.setItem('inv',JSON.stringify(db));if(localStorage.getItem('last')===k)localStorage.removeItem('last')}catch(e){db[k]=old;$('msg').textContent='Gagal menghapus';return}if(orig===k)orig='';opts();view();$('msg').textContent='File dihapus: '+k})}
-$('lm').onclick=e=>{const b=e.target.closest('button');if(!b)return;const {load,rm}=b.dataset;if(rm!=null)delFile(rm);else if(db[load]){d=copy(db[load]);orig=load;all();opts();$('tdlg').close();$('msg').textContent=''}};$('q').oninput=opts;$('bt').onclick=()=>{$('q').value='';opts();$('tdlg').showModal();$('q').focus()};$('tx').onclick=()=>$('tdlg').close();$('tdlg').onclick=e=>{if(e.target===$('tdlg'))$('tdlg').close()};
+function delFile(k){ask('Hapus file "'+k+'"? File yang dihapus tidak bisa dikembalikan.'+(window.DISK&&DISK.on()?' File di folder komputer ikut terhapus.':''),()=>{const old=db[k];delete db[k];try{localStorage.setItem('inv',JSON.stringify(db));if(localStorage.getItem('last')===k)localStorage.removeItem('last')}catch(e){db[k]=old;$('msg').textContent='Gagal menghapus';return}if(orig===k)orig='';window.DISK&&DISK.del(k,old);opts();view();$('msg').textContent='File dihapus: '+k})}
+$('lm').onclick=e=>{const b=e.target.closest('button');if(!b)return;const {load,rm}=b.dataset;if(rm!=null)delFile(rm);else if(db[load]){d=copy(db[load]);orig=load;all();opts();$('tdlg').close();$('msg').textContent=''}};$('q').oninput=opts;$('bt').onclick=()=>{$('q').value='';opts();$('tdlg').show();window.scrollTo(0,0);$('q').focus()};$('tx').onclick=()=>$('tdlg').close();document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('tdlg').open)$('tdlg').close()});
 
-const pop=(on,pm)=>{$('pvw').classList.toggle('pdfm',!!pm);$('pt').textContent=pm?'Tampilan PDF':'Tampilan Excel';$('ext').textContent=pm?'.pdf':'.xlsx';$('pvw').classList.toggle('show',on);document.body.style.overflow=on?'hidden':'';if(on){fit();$('close').focus()}else $('see').focus()};
+const pop=(on,pm)=>{$('pvw').classList.toggle('pdfm',!!pm);$('pt').textContent=pm?'Tampilan PDF':'Tampilan Excel';$('ext').textContent=pm?'.pdf':'.xlsx';$('pvw').classList.toggle('show',on);document.body.style.overflow='';if(on){fit();$('pvw').scrollIntoView();$('close').focus({preventScroll:true})}else $('see').focus()};
 $('see').onclick=()=>{$('pm').textContent='';pop(true)};
 $('cpdf').onclick=()=>{$('pm').textContent='';pop(true,true)};
 $('close').onclick=()=>pop(false);
 document.querySelectorAll('#xtabs button').forEach(b=>b.onclick=()=>{TAB=b.dataset.t;view()});
-$('pvw').onclick=e=>{if(e.target===$('pvw'))pop(false)};
+$('pvw').onclick=e=>{void 0};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('pvw').classList.contains('show'))pop(false)});
 $('xl2').onclick=()=>$('xl').click();
 if(window.addEventListener){addEventListener('resize',fit);addEventListener('beforeprint',()=>{if(!CUR)return;let h=0;for(let r=1;r<=CUR.last;r++)h+=(CUR.H[r]||15)*4/3;$('pv').style.zoom=Math.min(1,733/CUR.PW,1050/h)});addEventListener('afterprint',fit)}
@@ -225,7 +267,7 @@ L++;st(L,1,{v:'Attn.'});st(L,3,{v:': '+d.attn});
 L++;st(L,1,{v:'Cc.'});st(L,3,{v:': '+d.cc});
 re.forEach((t,i)=>{L++;reR.push(L);if(i==0)st(L,1,{v:'Re.'});st(L,3,{v:': '+t})});
 st(4,7,{v:d.kota+', '});st(5,7,{v:'Date'});st(5,8,{v:': '+d.tgl});st(6,7,{v:'No. Invoice : '});st(7,8,{v:d.no});st(9,7,{v:'Periode ETA : '+d.eta});st(10,7,{v:'Call Ke : '+d.call});
-if(yl.tgl)fl(5,8,10);if(yl.no){fl(6,8,10);fl(7,8,10)}if(yl.eta)fl(9,7,10);if(yl.call)fl(10,7,10);reR.forEach((rr,i)=>{if(yl['re'+i])fl(rr,3,6)});
+if(yl.no||yl.tgl){st(5,8,{fb:1,bo:1});st(6,8,{fb:1});st(7,8,{fb:1})}if(yl.eta)fl(9,7,10);if(yl.call)fl(10,7,10);reR.forEach((rr,i)=>{if(yl['re'+i])fl(rr,3,6)});
 const E=Math.max(L,10);for(let i=4;i<=E;i++)H(i,21);H(5,24);
 let r=E+1;H(r,6.75);
 r++;H(r,21.75);st(r,1,{v:'NO',b:1,h:'center'});st(r,2,{v:'NK',b:1,h:'center'});st(r,7,{v:'AMOUNT',b:1,h:'center'});
@@ -274,8 +316,9 @@ function tight(m){if(!m)return m;
 const g=typeof document!=='undefined'?document.createElement('canvas').getContext('2d'):null;
 const tw=o=>{const s=o.v.trimEnd(),z=(o.sz||16)*4/3;if(!g)return s.length*z*(o.b?.52:.48);g.font=(o.i?'italic ':'')+(o.b?'bold ':'')+z+'px Calibri,Carlito,Arial';return g.measureText(s).width};
 const X=[0];m.W.forEach((w,i)=>X[i+1]=X[i]+w*7);const cut=X.slice(),T=[];
-for(const k in m.C){const o=m.C[k];if(!o.fill||typeof o.v!=='string'||!o.v.trim())continue;const [r,c]=k.split(',').map(Number);
-let e=Math.min(X[c-1]+tw(o)+6,X[m.W.length]);const near=cut.find(x=>Math.abs(x-e)<4);if(near===undefined)cut.push(e);else e=near;T.push([r,c,e])}
+const bk=Object.keys(m.C).find(k=>m.C[k].bo);
+for(const k in m.C){const o=m.C[k];const fb=o.fb&&bk;if(!fb&&(!o.fill||typeof o.v!=='string'||!o.v.trim()))continue;const [r,c]=k.split(',').map(Number);
+let e=Math.min(X[c-1]+tw(fb?m.C[bk]:o)+6,X[m.W.length]);const near=cut.find(x=>Math.abs(x-e)<4);if(near===undefined)cut.push(e);else e=near;T.push([r,c,e])}
 cut.sort((a,b)=>a-b);const W=[],A=[],Z=[];for(let i=1;i<cut.length;i++)W.push((cut[i]-cut[i-1])/7);
 for(let c=1;c<=m.W.length;c++){A[c]=cut.indexOf(X[c-1])+1;Z[c]=cut.indexOf(X[c])}
 const col=n=>(n>26?String.fromCharCode(64+Math.floor((n-1)/26)):'')+String.fromCharCode(65+(n-1)%26);
@@ -291,7 +334,7 @@ for(let n=A[c];n<=Z[c];n++)K[r+','+n]=s.replace(/[LR]/g,x=>(x==='L'?n===A[c]:n==
 for(const [r,c,e] of T)for(let n=A[c];n<=cut.indexOf(e);n++)C[r+','+n]=Object.assign({},C[r+','+n],{fill:1});
 return {W,H:m.H,C,K,M,last:m.last,g:m.g,end:col(W.length)}}
 function buildWB(d,ExcelJS,bil){const wb=new ExcelJS.Workbook(),ln=s=>({style:s,color:{argb:'FF000000'}});
-const add=(nm,dd)=>{const m=tight(layout(dd,bil));if(!m)return false;const ws=wb.addWorksheet(nm,{views:[{showGridLines:false}],properties:{tabColor:{argb:'FF00B050'}}});
+const add=(nm,dd)=>{const m=tight(layout(dd,bil));if(!m)return false;const ws=wb.addWorksheet(nm,{views:[{showGridLines:false,style:'pageBreakPreview'}],properties:{tabColor:{argb:'FF00B050'}}});
 const F16={name:'Calibri',size:16};ws.columns=m.W.map(w=>({width:w,style:{font:F16}}));
 for(const r in m.H)ws.getRow(+r).height=m.H[r];
 for(const k in m.C){const [r,c]=k.split(',').map(Number),o=m.C[k],x=ws.getCell(r,c);if(o.v!==undefined)x.value=o.v;
@@ -308,6 +351,7 @@ return wb}
 function htmlInv(m){
 const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';'),W=m.W.map(w=>Math.round(w*7+5)),PW=W.reduce((a,b)=>a+b,0);
 const cov={},span={},un={};
+let BW=0;{const bk=Object.keys(m.C).find(k=>m.C[k].bo);if(bk){const o=m.C[bk],cv=document.createElement('canvas').getContext('2d');cv.font=(o.b?'bold ':'')+(o.sz||16)*4/3+'px Calibri,Carlito,Arial,sans-serif';BW=Math.ceil(cv.measureText(String(o.v).trimEnd()).width)+6}}
 m.M.forEach(([r,c,r2,c2])=>{span[r+','+c]=c2-c+1;let s='';for(let j=c;j<=c2;j++){s+=m.K[r+','+j]||'';if(j>c)cov[r+','+j]=1}un[r+','+c]=s});
 let h=`<table style="border-collapse:collapse;table-layout:fixed;width:calc(${PW}px + var(--rh,0px))"><colgroup><col class="xh" style="width:32px">${W.map(w=>`<col style="width:${w}px">`).join('')}</colgroup><tr class="xh" style="height:20px"><th></th>${[...'ABCDEFGHIJ'].map(x=>`<th>${x}</th>`).join('')}</tr>`;
 for(let r=1;r<=m.last;r++){h+=`<tr style="height:${(m.H[r]||15)*4/3}px"><th class="xh">${r}</th>`;
@@ -320,7 +364,7 @@ if(o.nf)css+='padding-right:7px;';if(typeof v==='string'&&v)css+='position:relat
 const bw='2px solid #000';if(s.includes('L'))css+='border-left:'+bw+';';if(s.includes('R'))css+='border-right:'+bw+';';
 if(s.includes('T'))css+='border-top:'+bw+';';if(s.includes('t'))css+='border-top:1px solid #000;';
 if(s.includes('B'))css+='border-bottom:'+bw+';';if(s.includes('D'))css+='border-bottom:3px double #000;';
-h+=`<td${span[k]>1?` colspan="${span[k]}"`:''} style="${css}">${o.fill&&txt!==''?`<span style="display:inline-block;background:#ff0;line-height:1.15;white-space:pre">${txt}</span>`:txt}</td>`}
+h+=`<td${span[k]>1?` colspan="${span[k]}"`:''} style="${css}">${o.fb?`<span style="display:inline-block;width:${BW}px;background:#ff0;line-height:1.15;white-space:pre">${txt||'&nbsp;'}</span>`:o.fill&&txt!==''?`<span style="display:inline-block;background:#ff0;line-height:1.15;white-space:pre">${txt}</span>`:txt}</td>`}
 h+='</tr>'}
 m.PW=PW;return h+'</table>'}
 /*XL-END*/
@@ -354,6 +398,163 @@ document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjec
 catch(e){$('msg').textContent='Gagal membuat Excel'}};
 
 all();
+</script>
+<script>
+/* ===== Simpan ke folder komputer (File System Access API) – seperti Excel: ubah = file ikut berubah ===== */
+(()=>{
+const PISM=/PISM/.test(document.title),P=PISM?'vic2_':'',KI=P+'inv',HK=PISM?'dir-pism':'dir-mbp',KA=P+'autodisk';
+const can='showDirectoryPicker' in window;
+const CO=PISM?'PISM':'MBP',OT=PISM?'MBP':'PISM',RX={MBP:/MARITIM BARITO|MBP/i,PISM:/SUMBER BAHARI|PSB|PISM/i};
+let dir=null,wd=null,perm='none',auto=true,snap=null,snapNo=null,pend=null,timer=0,q=Promise.resolve(),never=false,askedPick=false,askedPerm=false;
+try{auto=localStorage.getItem(KA)!=='0'}catch(e){}
+
+const $=id=>document.getElementById(id);
+const msg=t=>{const m=$('msg');if(m)m.textContent=t};
+const safe=s=>String(s==null?'':s).replace(/[\/\\:*?"<>|]/g,'-').replace(/\.(xlsx|json)$/i,'').trim();
+const foreign=o=>!o?false:o.perusahaan?o.perusahaan!==CO:(RX[OT].test(String(o.kepada||'')+' '+String(o.no||''))&&!RX[CO].test(String(o.kepada||'')+' '+String(o.no||'')));
+const ensureWd=async()=>{if(!wd)wd=await dir.getDirectoryHandle(CO,{create:true})};
+const jam=()=>new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+const idb=()=>new Promise((res,rej)=>{const r=indexedDB.open('invdisk',1);r.onupgradeneeded=()=>r.result.createObjectStore('h');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
+const hget=async()=>{try{const x=await idb();return await new Promise(r=>{const g=x.transaction('h').objectStore('h').get(HK);g.onsuccess=()=>r(g.result||null);g.onerror=()=>r(null)})}catch(e){return null}};
+const hset=async h=>{try{const x=await idb();await new Promise(r=>{const t=x.transaction('h','readwrite');t.objectStore('h').put(h,HK);t.oncomplete=r;t.onerror=r})}catch(e){}};
+const show=(el,on)=>{if(el)el.style.display=on?'':'none'};
+
+function ui(){
+  const b=$('dirb');if(!b)return;
+  const ok=dir&&perm==='granted';
+  if(!can){b.querySelector('b').textContent='Folder belum didukung';b.querySelector('small').textContent='Buka dengan Chrome / Edge di komputer';b.disabled=true;show($('dirr'),0);show($('autol'),0);return}
+  b.querySelector('b').textContent=dir?'Folder: '+(dir.name+'/'+CO):'Pilih folder simpan';
+  b.querySelector('small').textContent=!dir?'Agar file tersimpan di komputer, mis. C:\\Invoice':ok?'Aktif · klik untuk ganti folder':'Klik untuk mengizinkan akses folder';
+  const s=$('save');if(s)s.querySelector('small').textContent=ok?'Simpan ke folder + browser':'Simpan di browser ini';
+  show($('dirr'),ok);show($('autol'),!!dir);const ds=$('dirs');if(ds)ds.textContent=!can?'📁 Folder belum didukung':ok?'📁 Folder aktif: '+(dir.name+'/'+CO)+' ✓':dir?'📁 Folder: '+(dir.name+'/'+CO)+' (perlu izin)':'📁 Simpan ke folder (opsional)';const a=$('auto');if(a)a.checked=auto;
+}
+async function chk(ask){
+  if(!dir)return false;
+  try{let p=await dir.queryPermission({mode:'readwrite'});if(p!=='granted'&&ask)p=await dir.requestPermission({mode:'readwrite'});perm=p}catch(e){perm='denied'}
+  ui();return perm==='granted';
+}
+async function put(name,data){
+  await ensureWd();const fh=await wd.getFileHandle(name,{create:true}),w=await fh.createWritable();
+  try{await w.write(data);await w.close()}catch(e){try{await w.abort()}catch(_){}throw e}
+}
+const rmf=async n=>{try{await ensureWd();await wd.removeEntry(n)}catch(e){}};
+function pickName(inv,cur){
+  const no=String(inv.no||'').trim(),f=document.querySelector('.fn'),fv=cur&&f?safe(f.value):'';
+  const manual=cur&&typeof fnT!=='undefined'&&fnT&&fv;
+  if(inv.berkas&&inv.berkasNo===no&&!(manual&&fv!==inv.berkas))return inv.berkas;
+  return fv||safe(no)||'invoice';
+}
+/* tulis .json (data, bisa dibuka lagi) + .xlsx (Excel) ke folder */
+async function writeInv(inv,cur){
+  const no=String(inv.no||'').trim(),old=inv.berkas&&inv.berkasNo===no?inv.berkas:'',nm=pickName(inv,cur);
+  inv.berkas=nm;inv.berkasNo=no;inv.perusahaan=CO;
+  await put(nm+'.json',JSON.stringify(inv));
+  let warn='';
+  if(!window.ExcelJS)warn='File Excel belum dibuat (library Excel butuh internet)';
+  else{try{const wb=buildWB(inv,ExcelJS,bil);if(wb)await put(nm+'.xlsx',await wb.xlsx.writeBuffer())}catch(e){warn='File Excel tidak bisa ditimpa – kemungkinan sedang terbuka di Excel. Tutup dulu, lalu ubah lagi.'}}
+  if(old&&old!==nm){await rmf(old+'.json');await rmf(old+'.xlsx')}
+  return warn;
+}
+function commit(inv,manual){
+  q=q.then(async()=>{
+    const no=String(inv.no||'').trim();if(!no||!dir)return;
+    if(!(await chk(manual))){msg('Izinkan akses folder dulu: klik tombol Folder');return}
+    try{
+      const cur=orig===no&&String(d.no||'').trim()===no;
+      inv.diubah=Date.now();
+      const warn=await writeInv(inv,cur);
+      if(!db[no]||(db[no].diubah||0)<=inv.diubah){const dibuat=(db[no]&&db[no].dibuat)||inv.dibuat;db[no]=copy(inv);if(dibuat)db[no].dibuat=dibuat}
+      try{localStorage.setItem(KI,JSON.stringify(db))}catch(e){}
+      if(orig===no){d.berkas=inv.berkas;d.berkasNo=inv.berkasNo;d.diubah=inv.diubah;snap=JSON.stringify(d);snapNo=orig}
+      msg((warn?'⚠ '+warn+' · ':'')+'Data tersimpan di folder "'+(dir.name+'/'+CO)+'" · '+jam());
+    }catch(e){msg('Gagal menulis ke folder: '+(e&&e.message||e))}
+  });
+  return q;
+}
+function chg(){
+  if(snapNo!==orig){ /* pindah invoice: simpan dulu yang menggantung, lalu jadikan acuan */
+    if(pend){const p=pend;pend=null;clearTimeout(timer);commit(p,false)}
+    snapNo=orig;snap=JSON.stringify(d);return;
+  }
+  if(!dir||!auto||!orig||String(d.no||'').trim()!==orig||!db[orig])return;
+  const s=JSON.stringify(d);if(s===snap)return;
+  pend=copy(d);msg('Menyimpan ke folder…');clearTimeout(timer);
+  timer=setTimeout(()=>{const p=pend;pend=null;if(p)commit(p,false)},900);
+}
+async function sync(){
+  if(!dir||perm!=='granted')return;
+  const disk=new Map();let n=0,up=0;
+  try{
+    await ensureWd();
+    for await(const [nm,h] of wd.entries()){
+      if(h.kind!=='file'||!/\.json$/i.test(nm))continue;
+      try{const o=JSON.parse(await(await h.getFile()).text());if(o&&Array.isArray(o.rows)&&o.no&&!foreign(o))disk.set(String(o.no).trim(),o)}catch(e){}
+    }
+  }catch(e){msg('Gagal membaca isi folder');return}
+  let redraw=false;
+  disk.forEach((o,k)=>{
+    const l=db[k];
+    if(!l||(o.diubah||0)>(l.diubah||0)){
+      db[k]=o;n++;
+      if(k===orig&&!pend&&JSON.stringify(d)===snap){d=copy(o);redraw=true}
+    }
+  });
+  for(const [k,l] of Object.entries(db)){
+    const o=disk.get(k);
+    if(!o||(l.diubah||0)>(o.diubah||0)){
+      try{const c=copy(l);c.diubah=c.diubah||Date.now();await writeInv(c,false);db[k]=c;up++;if(k===orig&&!pend){d.berkas=c.berkas;d.berkasNo=c.berkasNo;d.diubah=c.diubah}}catch(e){}
+    }
+  }
+  try{localStorage.setItem(KI,JSON.stringify(db))}catch(e){}
+  if(redraw){all()}else{opts();view()}
+  snap=JSON.stringify(d);snapNo=orig;
+  msg('Folder "'+(dir.name+'/'+CO)+'" tersambung · dimuat '+n+' file, ditulis '+up+' file');
+}
+async function pick(){
+  try{
+    const h=await showDirectoryPicker({id:'invoice-'+(PISM?'pism':'mbp'),mode:'readwrite',startIn:'documents'});
+    dir=h;wd=null;perm='granted';never=false;await hset(h);ui();await sync();
+  }catch(e){
+    if(e&&e.name==='AbortError')return;
+    msg('Folder ini tidak boleh dipakai Chrome (mis. C:\\, Desktop, Documents). Buat subfolder dulu, contoh C:\\Invoice, lalu pilih.');
+  }
+}
+window.DISK={
+  chg,
+  on:()=>!!dir&&perm==='granted',
+  saved(){
+    const no=String(d.no||'').trim();if(!no||orig!==no)return;
+    if(!dir&&can&&never&&!askedPick){askedPick=true;pick().then(()=>{if(dir&&perm==='granted')commit(copy(d),true)});return}
+    if(dir)commit(copy(d),true);
+  },
+  async del(k,old){
+    if(!dir||!(await chk(false)))return;
+    const nm=(old&&old.berkas)||safe(k);await rmf(nm+'.json');await rmf(nm+'.xlsx');
+  }
+};
+document.addEventListener('click',e=>{
+  const b=e.target.closest&&e.target.closest('#dirb,#dirr');if(!b)return;
+  if(b.id==='dirr'){sync();return}
+  if(dir&&perm!=='granted'){chk(true).then(ok=>{if(ok)sync(); else ui()});return}
+  pick();
+});
+document.addEventListener('change',e=>{if(e.target&&e.target.id==='auto'){auto=e.target.checked;try{localStorage.setItem(KA,auto?'1':'0')}catch(x){}msg(auto?'Simpan otomatis aktif':'Simpan otomatis mati – tekan Simpan secara manual')}});
+const gest=()=>{if(!dir||perm==='granted'||askedPerm)return;askedPerm=true;chk(true).then(ok=>{if(ok)sync()})};
+addEventListener('pointerdown',gest,true);addEventListener('keydown',gest,true);
+const flush=()=>{if(pend){const p=pend;pend=null;clearTimeout(timer);commit(p,false)}};
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flush()});
+addEventListener('beforeunload',e=>{if(pend){flush();e.preventDefault();e.returnValue=''}});
+(()=>{let ch=0;Object.keys(db).forEach(k=>{if(foreign(db[k])){delete db[k];ch++;if(orig===k)orig=''}});
+if(ch){try{localStorage.setItem(KI,JSON.stringify(db))}catch(e){}}
+if(foreign(d)){d=copy(DEF);orig='';all()}else if(ch){opts()}})();
+snap=JSON.stringify(d);snapNo=orig;ui();
+if(can)(async()=>{
+  const h=await hget();
+  if(!h){never=true;ui();return}
+  dir=h;await chk(false);ui();
+  if(perm==='granted')await sync();else msg('Klik halaman ini untuk mengizinkan folder');
+})();
+})();
 </script>
 <script>
 (()=>{const root=document.documentElement,box=document.querySelector('.wr'),sel='#items textarea,#yel textarea';
